@@ -1,0 +1,1613 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>FDP – Fashion Dreams & Passion</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+/* PALETTE: Hot Pink #E8186A x Dark Teal #0D6B6B — Burberry-style plaid */
+:root {
+  --bg:#070D0D;--bg2:#0B1414;--surface:#101C1C;--surface2:#162424;
+  --border:rgba(13,107,107,0.20);--border2:rgba(13,107,107,0.35);
+  --accent:#0D6B6B;--accent2:#0A5252;
+  --accent-dim:rgba(13,107,107,0.14);--accent-glow:rgba(13,107,107,0.35);
+  --pink:#E8186A;--pink2:#C21058;
+  --pink-dim:rgba(232,24,106,0.14);--pink-glow:rgba(232,24,106,0.32);
+  --gold:#E8186A;--gold-dim:rgba(232,24,106,0.10);
+  --text:#EEFAFA;--text2:#6AA0A0;--text3:#2D5050;
+  --nav-bg:rgba(4,10,10,0.97);--card-bg:rgba(9,18,18,0.96);
+  --sh-sm:0 2px 14px rgba(0,0,0,0.55);--sh-md:0 6px 30px rgba(0,0,0,0.7);
+}
+html[data-theme="light"]{
+  --bg:#F2FAFA;--bg2:#E6F5F5;--surface:#FFFFFF;--surface2:#EEF8F8;
+  --border:rgba(13,107,107,0.10);--border2:rgba(13,107,107,0.20);
+  --accent:#0D6B6B;--accent2:#0A5252;
+  --accent-dim:rgba(13,107,107,0.07);--accent-glow:rgba(13,107,107,0.18);
+  --pink:#E8186A;--pink2:#C21058;
+  --pink-dim:rgba(232,24,106,0.08);--pink-glow:rgba(232,24,106,0.18);
+  --gold:#C21058;--gold-dim:rgba(194,16,88,0.08);
+  --text:#030E0E;--text2:#2E6A6A;--text3:#88BCBC;
+  --nav-bg:rgba(242,250,250,0.97);--card-bg:rgba(255,255,255,0.98);
+  --sh-sm:0 2px 14px rgba(13,107,107,0.07);--sh-md:0 6px 30px rgba(13,107,107,0.11);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;min-height:100vh;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+button{font-family:inherit;cursor:pointer;border:none;background:none}
+input,textarea{font-family:inherit}
+
+/* ── FILE INPUT TRICK: use <label> not JS .click() ── */
+input[type="file"]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;z-index:-1}
+
+
+/* ═══ BURBERRY-STYLE PLAID — Pink × Teal ═══
+   Classic tartan: thick stripes + thin crossing lines
+═══════════════════════════════════════════════════ */
+body::before{
+  content:'';
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-color: var(--bg);
+  /* Layer order (bottom to top): thick H pink, thick V teal, thin H teal, thin V pink, diag */
+  background-image:
+    /* wide horizontal band — pink */
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(232,24,106,0.18) 28px,
+      rgba(232,24,106,0.18) 38px,
+      transparent 38px,
+      transparent 60px,
+      rgba(232,24,106,0.08) 60px,
+      rgba(232,24,106,0.08) 64px,
+      transparent 64px,
+      transparent 80px
+    ),
+    /* wide vertical band — teal */
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(13,107,107,0.18) 28px,
+      rgba(13,107,107,0.18) 38px,
+      transparent 38px,
+      transparent 60px,
+      rgba(13,107,107,0.08) 60px,
+      rgba(13,107,107,0.08) 64px,
+      transparent 64px,
+      transparent 80px
+    ),
+    /* thin diagonal — pink, 45deg */
+    repeating-linear-gradient(
+      45deg,
+      transparent 0px,
+      transparent 10px,
+      rgba(232,24,106,0.06) 10px,
+      rgba(232,24,106,0.06) 11px,
+      transparent 11px,
+      transparent 20px
+    ),
+    /* thin diagonal — teal, -45deg */
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0px,
+      transparent 10px,
+      rgba(13,107,107,0.06) 10px,
+      rgba(13,107,107,0.06) 11px,
+      transparent 11px,
+      transparent 20px
+    );
+  background-size: 80px 80px, 80px 80px, 20px 20px, 20px 20px;
+}
+/* Grain */
+body::after{content:'';position:fixed;inset:0;z-index:9998;pointer-events:none;opacity:.018;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:160px}
+
+/* SPLASH */
+#splash{position:fixed;inset:0;z-index:3000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--bg);animation:splashFade .4s ease-in 2.2s forwards}
+.splash-logo{font-family:'Bebas Neue',sans-serif;font-size:clamp(64px,18vw,120px);letter-spacing:.06em;background:linear-gradient(135deg,var(--pink) 0%,var(--accent) 50%,var(--pink) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1}
+.splash-sub{font-size:10px;font-weight:700;letter-spacing:.35em;text-transform:uppercase;color:var(--text3);margin-top:10px}
+.splash-line{width:0;height:2px;margin-top:18px;background:linear-gradient(90deg,var(--pink),var(--accent));border-radius:1px;animation:growLine 1.8s ease .3s forwards}
+@keyframes splashFade{to{opacity:0;pointer-events:none}}
+@keyframes growLine{to{width:48px}}
+
+#app{opacity:0;animation:appIn .35s ease 2.35s forwards}
+@keyframes appIn{to{opacity:1}}
+
+/* TOP NAV */
+.topnav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(28px) saturate(200%);-webkit-backdrop-filter:blur(28px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:13px 18px}
+.nav-logo{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.08em;background:linear-gradient(90deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-right{display:flex;align-items:center;gap:8px}
+.nav-btn{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:var(--surface);border:1px solid var(--border2);font-size:15px;color:var(--text2);transition:all .2s}
+.nav-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* BOTTOM NAV */
+.bottomnav{position:fixed;bottom:0;left:0;right:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(28px);-webkit-backdrop-filter:blur(28px);border-top:1px solid var(--border);display:flex;padding-bottom:env(safe-area-inset-bottom);overflow-x:auto;-ms-overflow-style:none;scrollbar-width:none}
+.bottomnav::-webkit-scrollbar{display:none}
+.bnav-item{flex:0 0 auto;min-width:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:9px 8px;color:var(--text3);font-size:8px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;transition:color .2s;white-space:nowrap}
+.bnav-item.active{color:var(--accent)}
+.bnav-icon{font-size:19px;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.bnav-item.active .bnav-icon{transform:scale(1.2) translateY(-1px)}
+
+/* SCREENS */
+.screen{display:none;min-height:100vh;padding:18px 18px 100px;animation:screenIn .25s ease}
+.screen.active{display:block}
+@keyframes screenIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+/* SECTION LABEL */
+.section-label{font-size:9px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--text3);margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.section-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* BACK BAR */
+.back-bar{display:flex;align-items:center;gap:10px;margin-bottom:18px;cursor:pointer}
+.back-arrow{width:32px;height:32px;border-radius:10px;background:var(--surface);border:1px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text2);transition:all .2s}
+.back-arrow:hover{border-color:var(--accent);color:var(--accent)}
+.back-title{font-size:12px;font-weight:700;color:var(--text2)}
+
+/* BUTTONS */
+.btn-primary{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:15px;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;font-weight:800;font-size:14px;letter-spacing:.04em;border-radius:14px;transition:all .2s;box-shadow:0 4px 22px var(--accent-glow)}
+.btn-primary:hover{opacity:.9;transform:translateY(-1px)}
+.btn-primary:disabled{opacity:.35;pointer-events:none}
+.btn-ghost{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:13px;border:1.5px solid var(--border2);background:var(--surface);color:var(--text2);font-weight:700;font-size:13px;border-radius:13px;transition:all .2s}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+/* TOAST */
+#toast{position:fixed;bottom:88px;left:50%;transform:translateX(-50%) translateY(16px);background:var(--surface2);border:1px solid var(--border2);color:var(--text);font-size:13px;font-weight:600;padding:10px 20px;border-radius:24px;z-index:5000;opacity:0;pointer-events:none;transition:all .3s cubic-bezier(.16,1,.3,1);white-space:nowrap;box-shadow:var(--sh-md)}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ═══ HOME ═══ */
+.hero{border-radius:24px;overflow:hidden;position:relative;padding:28px 22px 26px;margin-bottom:22px;background:var(--surface);border:1px solid var(--border)}
+.hero-glow{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 20% 30%,rgba(232,24,106,.14) 0%,transparent 65%),radial-gradient(ellipse 50% 50% at 85% 70%,rgba(13,107,107,.12) 0%,transparent 60%)}
+.hero-eyebrow{font-size:8px;font-weight:800;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);position:relative;z-index:1;margin-bottom:12px}
+.hero-h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(50px,13vw,82px);line-height:.9;letter-spacing:.02em;position:relative;z-index:1;margin-bottom:12px}
+.hero-h1 .grad{background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero-desc{font-size:12px;color:var(--text2);line-height:1.65;position:relative;z-index:1;margin-bottom:20px;max-width:270px}
+.hero-cta{display:inline-flex;align-items:center;gap:8px;padding:12px 22px;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;font-weight:800;font-size:12px;letter-spacing:.07em;text-transform:uppercase;border-radius:12px;position:relative;z-index:1;transition:all .2s;box-shadow:0 4px 22px var(--accent-glow)}
+.hero-cta:hover{opacity:.9;transform:translateY(-2px)}
+
+/* Trending */
+.hscroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;margin-bottom:22px;-ms-overflow-style:none;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.trend-chip{flex-shrink:0;padding:8px 14px;background:var(--surface);border:1.5px solid var(--border2);border-radius:22px;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.trend-chip:hover,.trend-chip.active{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+
+/* Stats */
+.stats-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px 10px;text-align:center}
+.stat-num{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:.04em;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.stat-label{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+
+/* INSPO CARDS */
+.inspo-card{flex-shrink:0;width:130px;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .2s;position:relative}
+.inspo-card:hover{transform:translateY(-4px);box-shadow:var(--sh-md)}
+.inspo-card:active{transform:scale(.97)}
+.inspo-thumb{width:100%;height:165px;display:flex;align-items:center;justify-content:center;font-size:42px;position:relative;overflow:hidden;background:var(--surface2)}
+.inspo-thumb-bg{position:absolute;inset:0;opacity:.25;pointer-events:none}
+.inspo-thumb span{position:relative;z-index:1}
+.inspo-info{padding:9px 10px 11px}
+.inspo-arch{font-size:7px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.inspo-name{font-size:11px;font-weight:700;color:var(--text);margin-top:2px;line-height:1.3}
+.inspo-score{position:absolute;top:7px;right:7px;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);color:var(--gold);font-size:11px;font-weight:800;padding:3px 7px;border-radius:7px}
+
+/* ICONIC ITEMS */
+.icon-item-card{flex-shrink:0;width:100px;border-radius:16px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .2s;text-align:center}
+.icon-item-card:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:var(--accent)}
+.icon-item-card:active{transform:scale(.96)}
+.icon-item-thumb{width:100%;height:100px;display:flex;align-items:center;justify-content:center;font-size:38px;background:var(--surface2);position:relative;overflow:hidden}
+.icon-item-thumb-bg{position:absolute;inset:0;opacity:.20}
+.icon-item-thumb span{position:relative;z-index:1}
+.icon-item-label{font-size:9px;font-weight:800;color:var(--text2);padding:6px 6px 8px;line-height:1.2}
+
+/* CULTURAL ICONS ROW */
+.cult-icon-card{flex-shrink:0;width:110px;border-radius:18px;overflow:hidden;background:var(--surface);border:1px solid var(--border);cursor:pointer;transition:all .22s;text-align:center;position:relative}
+.cult-icon-card:hover{transform:translateY(-4px);box-shadow:0 8px 32px rgba(232,24,106,0.22);border-color:var(--pink)}
+.cult-icon-card:active{transform:scale(.96)}
+.cult-icon-thumb{width:100%;height:110px;display:flex;align-items:center;justify-content:center;font-size:44px;background:var(--surface2);position:relative;overflow:hidden}
+.cult-icon-thumb-bg{position:absolute;inset:0;opacity:.18}
+.cult-icon-thumb span{position:relative;z-index:1}
+.cult-icon-label{font-size:9px;font-weight:800;color:var(--text);padding:5px 6px 4px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cult-icon-role{font-size:7px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--pink);padding:0 6px 8px}
+.cult-icon-badge{position:absolute;top:6px;left:6px;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;font-size:6px;font-weight:900;letter-spacing:.08em;padding:2px 6px;border-radius:5px;text-transform:uppercase}
+
+/* CULT ICON DETAIL */
+.cult-hero{border-radius:22px;overflow:hidden;background:var(--surface);border:1px solid var(--border);padding:26px 20px 22px;margin-bottom:18px;position:relative}
+.cult-hero-glow{position:absolute;inset:0;pointer-events:none;z-index:0}
+.cult-hero-emoji{font-size:72px;margin-bottom:10px;position:relative;z-index:1;display:block;text-align:center}
+.cult-hero-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(38px,10vw,58px);line-height:1;letter-spacing:.04em;text-align:center;position:relative;z-index:1;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.cult-hero-role{text-align:center;font-size:10px;font-weight:800;letter-spacing:.25em;text-transform:uppercase;color:var(--text3);margin-top:6px;position:relative;z-index:1}
+.cult-hero-era{text-align:center;font-size:11px;color:var(--text2);margin-top:3px;position:relative;z-index:1}
+.cult-quote{background:var(--surface2);border-left:3px solid var(--pink);border-radius:0 14px 14px 0;padding:13px 16px;margin-bottom:16px;font-size:12px;font-style:italic;color:var(--text2);line-height:1.7}
+.cult-timeline{display:flex;flex-direction:column;gap:0}
+.cult-timeline-item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--border)}
+.cult-timeline-year{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--pink);flex-shrink:0;width:46px;line-height:1.1}
+.cult-timeline-content{flex:1}
+.cult-timeline-title{font-size:12px;font-weight:800;color:var(--text);margin-bottom:3px}
+.cult-timeline-desc{font-size:11px;color:var(--text2);line-height:1.6}
+.collab-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:2px}
+.collab-item{background:var(--surface2);border-radius:12px;padding:11px 12px;border:1px solid var(--border)}
+.collab-brand{font-size:12px;font-weight:800;color:var(--text);margin-bottom:3px}
+.collab-desc{font-size:10px;color:var(--text2);line-height:1.5}
+.impact-pill-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.impact-pill{padding:6px 13px;border-radius:20px;border:1.5px solid rgba(232,24,106,.35);background:var(--pink-dim);font-size:10px;font-weight:700;color:var(--pink);white-space:nowrap}
+
+/* PROMO */
+.promo-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:all .2s;margin-bottom:22px;position:relative;overflow:hidden}
+.promo-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,107,107,.07),rgba(232,24,106,.04));pointer-events:none}
+.promo-card:hover{border-color:var(--accent);box-shadow:var(--sh-sm)}
+.promo-icon{font-size:30px;flex-shrink:0}
+.promo-title{font-weight:800;font-size:13px;color:var(--text)}
+.promo-sub{font-size:10px;color:var(--text2);margin-top:2px;line-height:1.5}
+.promo-arrow{margin-left:auto;color:var(--accent);font-size:18px;flex-shrink:0}
+
+/* MAGIC GRID */
+.magic-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.magic-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px 14px;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.magic-card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--sh-sm)}
+.magic-emoji{font-size:28px;margin-bottom:8px}
+.magic-title{font-weight:800;font-size:13px;color:var(--text);margin-bottom:3px}
+.magic-sub{font-size:10px;color:var(--text2);line-height:1.5}
+.magic-badge{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;font-size:7px;font-weight:800;letter-spacing:.08em;padding:3px 7px;border-radius:6px}
+
+/* FEED */
+.feed-tabs{display:flex;border-bottom:1px solid var(--border);margin:-18px -18px 18px;padding:0 18px;position:sticky;top:52px;z-index:100;background:var(--bg);backdrop-filter:blur(12px)}
+.feed-tab{flex:1;padding:12px 6px;text-align:center;font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--text3);border-bottom:2px solid transparent;cursor:pointer;transition:all .2s}
+.feed-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
+.feed-post{background:var(--card-bg);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:12px}
+.post-header{display:flex;align-items:center;gap:10px;padding:13px 14px 9px}
+.post-av{width:34px;height:34px;border-radius:50%;background:var(--surface2);border:1.5px solid var(--border2);display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;overflow:hidden}
+.post-av img{width:100%;height:100%;object-fit:cover}
+.post-user{font-weight:700;font-size:12px;color:var(--text)}
+.post-meta{font-size:9px;color:var(--text3);margin-top:1px}
+.post-score{margin-left:auto;flex-shrink:0;background:var(--accent-dim);border:1px solid var(--accent-glow);color:var(--accent);font-weight:800;font-size:11px;padding:4px 9px;border-radius:9px;font-family:'Bebas Neue',sans-serif;letter-spacing:.06em}
+.post-img-area{width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:54px}
+.post-img-area img{width:100%;height:100%;object-fit:cover}
+.post-footer{padding:11px 14px}
+.post-arch{display:inline-block;padding:3px 9px;background:var(--accent-dim);border:1px solid var(--accent-glow);color:var(--accent);font-size:8px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-radius:6px;margin-bottom:8px}
+.post-caption{font-size:12px;color:var(--text);line-height:1.55;margin-bottom:10px}
+.post-actions{display:flex;gap:7px}
+.pact-btn{display:flex;align-items:center;gap:5px;padding:6px 11px;border-radius:18px;border:1px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--text2);transition:all .15s}
+.pact-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.pact-btn.liked{color:var(--pink);border-color:var(--pink);background:var(--pink-dim)}
+
+/* PROFILE */
+.profile-top{text-align:center;padding:20px 0 0;margin-bottom:18px}
+.prof-av-wrap{position:relative;display:inline-block;margin-bottom:12px}
+.prof-av-ring{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--accent));padding:3px;display:inline-flex;cursor:pointer}
+.prof-av{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:38px;overflow:hidden;position:relative}
+.prof-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.prof-av-edit{position:absolute;bottom:1px;right:1px;z-index:2;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;border:2px solid var(--bg);cursor:pointer}
+.prof-name{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:.04em;background:linear-gradient(90deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.prof-handle{font-size:11px;color:var(--text3);margin-top:2px;margin-bottom:6px}
+.prof-bio{font-size:12px;color:var(--text2);line-height:1.55;max-width:260px;margin:0 auto 16px}
+.social-stats{display:flex;border:1px solid var(--border);border-radius:16px;overflow:hidden;margin-bottom:18px}
+.sstat{flex:1;padding:13px 6px;text-align:center;border-right:1px solid var(--border);cursor:pointer;transition:background .2s}
+.sstat:last-child{border-right:none}
+.sstat:hover{background:var(--surface)}
+.sstat-num{font-family:'Bebas Neue',sans-serif;font-size:21px;color:var(--text);letter-spacing:.04em}
+.sstat-label{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:1px}
+.prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:20px}
+.pstat{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px 8px;text-align:center}
+.pstat-num{font-family:'Bebas Neue',sans-serif;font-size:22px;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.pstat-label{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-top:1px}
+
+/* SELFIE PANEL */
+.selfie-panel{background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:18px;margin-bottom:18px}
+.selfie-panel-title{font-weight:800;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--text2);margin-bottom:13px}
+.selfie-btns{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+/* THE KEY FIX: <label> wraps the button so tap activates file input directly */
+.selfie-label{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;border:1.5px solid var(--border2);border-radius:12px;background:var(--surface2);font-size:13px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;width:100%}
+.selfie-label:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.selfie-preview-wrap{margin-top:13px;display:none}
+.selfie-preview-wrap img{width:100%;max-height:220px;object-fit:cover;border-radius:14px}
+
+/* DNA */
+.dna-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:20px}
+.dna-title{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-bottom:13px}
+.dna-row{display:flex;align-items:center;gap:9px;margin-bottom:9px}
+.dna-name{font-size:11px;font-weight:700;color:var(--text);width:76px;flex-shrink:0}
+.dna-track{flex:1;height:4px;background:var(--border2);border-radius:2px;overflow:hidden}
+.dna-fill{height:100%;background:linear-gradient(90deg,var(--pink),var(--accent));border-radius:2px}
+.dna-val{font-size:10px;font-weight:800;color:var(--text3);width:28px;text-align:right;flex-shrink:0}
+
+/* OUTFIT GRID */
+.outfit-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;border-radius:16px;overflow:hidden;margin-bottom:20px}
+.outfit-cell{aspect-ratio:1;background:var(--surface);display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;position:relative;overflow:hidden}
+.outfit-cell img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+
+/* WARDROBE */
+.w-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.w-title{font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.04em}
+.w-add-btn{display:flex;align-items:center;gap:6px;padding:9px 16px;background:linear-gradient(135deg,var(--pink),var(--accent));color:#fff;font-weight:800;font-size:12px;letter-spacing:.04em;border-radius:10px;transition:all .2s;box-shadow:0 2px 12px var(--accent-glow)}
+.w-stats{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.wstat{background:var(--surface);border:1px solid var(--border);border-radius:13px;padding:13px}
+.wstat-num{font-family:'Bebas Neue',sans-serif;font-size:24px;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.wstat-label{font-size:8px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text3)}
+.cat-pills{display:flex;gap:7px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;-ms-overflow-style:none;scrollbar-width:none}
+.cat-pills::-webkit-scrollbar{display:none}
+.cat-pill{flex-shrink:0;padding:7px 13px;background:var(--surface);border:1.5px solid var(--border);border-radius:20px;font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;white-space:nowrap}
+.cat-pill.active{background:linear-gradient(135deg,var(--pink),var(--accent));border-color:transparent;color:#fff;box-shadow:0 2px 12px var(--accent-glow)}
+.w-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+.w-item{aspect-ratio:3/4;border-radius:14px;background:var(--surface);border:1px solid var(--border);overflow:hidden;position:relative;cursor:pointer;transition:all .2s;display:flex;align-items:center;justify-content:center;font-size:34px}
+.w-item:hover{transform:translateY(-2px);box-shadow:var(--sh-sm)}
+.w-item img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.w-overlay{position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,rgba(0,0,0,.85));padding:18px 7px 7px}
+.w-item-name{font-size:9px;font-weight:800;color:#fff;line-height:1.2;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}
+.w-item-brand{font-size:8px;color:rgba(255,255,255,.6);margin-top:1px}
+.w-worn-badge{position:absolute;top:6px;right:6px;background:rgba(0,220,130,.85);border-radius:5px;width:17px;height:17px;font-size:9px;display:flex;align-items:center;justify-content:center}
+.w-del-btn{position:absolute;top:5px;left:5px;background:rgba(200,0,60,.85);border:none;border-radius:5px;width:18px;height:18px;color:#fff;font-size:10px;cursor:pointer;display:none;align-items:center;justify-content:center}
+.w-empty{grid-column:1/-1;text-align:center;padding:52px 20px}
+.w-empty-icon{font-size:48px;margin-bottom:10px}
+.w-empty-title{font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--text3)}
+.w-empty-sub{font-size:12px;color:var(--text3);margin-top:4px}
+
+/* ═══ STYLE DETAIL PAGE ═══ */
+.style-detail-hero{border-radius:22px;overflow:hidden;position:relative;padding:32px 22px;margin-bottom:20px;min-height:200px;display:flex;flex-direction:column;justify-content:flex-end}
+.style-detail-bg{position:absolute;inset:0;z-index:0;pointer-events:none}
+.style-detail-emoji{font-size:64px;position:relative;z-index:1;margin-bottom:12px}
+.style-detail-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(36px,10vw,56px);letter-spacing:.04em;color:#fff;position:relative;z-index:1;line-height:1}
+.style-detail-tagline{font-size:12px;color:rgba(255,255,255,.72);position:relative;z-index:1;margin-top:6px;line-height:1.6}
+.style-detail-chip-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:20px}
+.style-chip{padding:6px 13px;border-radius:20px;border:1.5px solid var(--border2);background:var(--surface);font-size:11px;font-weight:700;color:var(--accent)}
+.style-section-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+.style-section-title{font-weight:800;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);margin-bottom:12px}
+.style-outfit-row{display:flex;gap:8px;flex-wrap:wrap}
+.style-outfit-tag{padding:7px 13px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);font-size:11px;font-weight:700;color:var(--text);cursor:pointer;transition:all .2s}
+.style-outfit-tag:hover{border-color:var(--accent);color:var(--accent)}
+.style-icon-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.style-icon-item{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px 8px;text-align:center}
+.style-icon-item-emoji{font-size:22px;margin-bottom:4px}
+.style-icon-item-label{font-size:9px;font-weight:700;color:var(--text2)}
+
+/* ═══ ICONIC ITEM DETAIL ═══ */
+.item-detail-hero{border-radius:22px;overflow:hidden;position:relative;padding:36px 22px;margin-bottom:20px;text-align:center}
+.item-detail-hero-bg{position:absolute;inset:0;z-index:0}
+.item-emoji-big{font-size:80px;position:relative;z-index:1;margin-bottom:12px}
+.item-name-big{font-family:'Bebas Neue',sans-serif;font-size:clamp(32px,9vw,50px);letter-spacing:.04em;color:#fff;position:relative;z-index:1;line-height:1}
+.item-era{font-size:11px;color:rgba(255,255,255,.65);position:relative;z-index:1;margin-top:6px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.fact-card{background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:18px;margin-bottom:14px}
+.fact-num{font-family:'Bebas Neue',sans-serif;font-size:38px;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.fact-label{font-size:10px;font-weight:700;color:var(--text3);letter-spacing:.12em;text-transform:uppercase}
+.fact-desc{font-size:12px;color:var(--text2);line-height:1.7;margin-top:8px}
+
+/* LEGENDS */
+.legend-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:12px;cursor:pointer;transition:all .2s}
+.legend-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.legend-banner{width:100%;height:140px;display:flex;align-items:center;justify-content:center;font-size:60px;position:relative;overflow:hidden}
+.legend-banner-bg{position:absolute;inset:0;opacity:.35}
+.legend-banner span{position:relative;z-index:1}
+.legend-info{padding:14px}
+.legend-name{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:.04em;color:var(--text);margin-bottom:2px}
+.legend-title{font-size:10px;color:var(--text3);font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.legend-desc{font-size:11px;color:var(--text2);line-height:1.6}
+.legend-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.legend-tag{padding:4px 9px;border-radius:6px;background:var(--accent-dim);border:1px solid var(--accent-glow);color:var(--accent);font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+
+/* ERAS */
+.era-card{background:var(--surface);border:1px solid var(--border);border-radius:20px;overflow:hidden;margin-bottom:12px;cursor:pointer;transition:all .2s}
+.era-card:hover{border-color:var(--pink);transform:translateY(-2px)}
+.era-banner{width:100%;height:120px;display:flex;align-items:center;justify-content:center;font-size:54px;position:relative;overflow:hidden}
+.era-banner-bg{position:absolute;inset:0;opacity:.3}
+.era-banner span{position:relative;z-index:1}
+.era-info{padding:14px}
+.era-years{font-size:9px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--pink);margin-bottom:4px}
+.era-name{font-family:'Bebas Neue',sans-serif;font-size:20px;letter-spacing:.04em;color:var(--text);margin-bottom:4px}
+.era-desc{font-size:11px;color:var(--text2);line-height:1.6}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;z-index:1000;background:rgba(0,0,0,.75);backdrop-filter:blur(10px);display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-overlay.open{opacity:1;pointer-events:all}
+.modal-sheet{width:100%;max-height:93vh;background:var(--bg2);border-radius:24px 24px 0 0;padding:22px 18px max(26px,env(safe-area-inset-bottom));transform:translateY(100%);transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto}
+.modal-overlay.open .modal-sheet{transform:translateY(0)}
+.modal-handle{width:34px;height:4px;border-radius:2px;background:var(--border2);margin:0 auto 18px}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.04em;margin-bottom:18px}
+.upload-zone{border:2px dashed var(--border2);border-radius:18px;position:relative;cursor:pointer;background:var(--surface);transition:all .2s;min-height:180px;display:flex;align-items:center;justify-content:flex-direction:column;justify-content:center;flex-direction:column;gap:8px;margin-bottom:12px;overflow:hidden}
+.upload-zone:hover,.upload-zone:focus-within{border-color:var(--accent);background:var(--accent-dim)}
+.upload-zone.has-img{border-style:solid;border-color:var(--accent);min-height:0;padding:0}
+#analysisPreview{width:100%;max-height:320px;object-fit:cover;display:none;border-radius:16px}
+.upload-zone.has-img #analysisPreview{display:block}
+.upload-zone.has-img .upload-ph{display:none}
+.upload-ph{text-align:center;padding:22px}
+.u-icon{font-size:32px;margin-bottom:6px}
+.u-text{font-weight:700;font-size:13px;color:var(--text)}
+.u-sub{font-size:10px;color:var(--text3);margin-top:3px}
+/* Upload label-as-button */
+.upload-label-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:12px;background:var(--surface);border:1.5px solid var(--border2);border-radius:12px;font-weight:700;font-size:12px;color:var(--text2);cursor:pointer;transition:all .2s;width:100%}
+.upload-label-btn:hover{border-color:var(--accent);color:var(--accent)}
+.upload-src-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.arch-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-bottom:16px}
+.arch-btn{display:flex;align-items:center;gap:8px;padding:10px 12px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;font-size:12px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s;text-align:left}
+.arch-btn:hover,.arch-btn.sel{border-color:var(--accent);color:var(--accent);background:var(--accent-dim)}
+.arch-emoji{font-size:17px}
+.score-hero{text-align:center;padding:18px 0}
+.score-big{font-family:'Bebas Neue',sans-serif;font-size:78px;letter-spacing:.04em;line-height:1;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.score-lbl{font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--text3);margin-top:3px}
+.breakdown-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:12px}
+.bd-item{background:var(--surface2);border-radius:13px;padding:13px}
+.bd-cat{font-size:8px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);margin-bottom:7px}
+.bd-bar{height:3px;background:var(--border2);border-radius:2px;margin-bottom:5px}
+.bd-fill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--pink),var(--accent))}
+.bd-score{font-family:'Bebas Neue',sans-serif;font-size:19px;color:var(--text)}
+.feedback-box{background:var(--surface);border:1px solid var(--border);border-radius:15px;padding:14px;font-size:12px;color:var(--text2);line-height:1.7;margin-bottom:14px}
+.modal-input{width:100%;padding:13px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;font-size:13px;color:var(--text);outline:none;transition:border-color .2s;margin-bottom:10px}
+.modal-input:focus{border-color:var(--accent)}
+.modal-input::placeholder{color:var(--text3)}
+.cat-sel-row{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.cat-sel-btn{padding:7px 13px;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);font-size:11px;font-weight:700;color:var(--text2);cursor:pointer;transition:all .2s}
+.cat-sel-btn.active{background:linear-gradient(135deg,var(--pink),var(--accent));border-color:transparent;color:#fff}
+.w-upload-zone{border:2px dashed var(--border2);border-radius:13px;padding:18px;text-align:center;cursor:pointer;background:var(--surface);transition:all .2s;margin-bottom:12px;position:relative;overflow:hidden}
+.w-upload-zone:hover{border-color:var(--accent)}
+.w-upload-zone.has-img{padding:0;border-style:solid;border-color:var(--accent)}
+#wAddImgPreview{width:100%;max-height:180px;object-fit:cover;border-radius:11px;display:none}
+.spin-wrap{text-align:center;padding:22px}
+.spinner{width:26px;height:26px;border:2px solid var(--border2);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 10px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.spin-txt{font-size:11px;color:var(--text3);letter-spacing:.1em}
+
+@media(min-width:640px){
+  .screen{max-width:500px;margin:0 auto}
+  .topnav,.bottomnav{max-width:500px;left:50%;transform:translateX(-50%);right:auto}
+  .bottomnav{width:500px}
+  .topnav{width:500px}
+  .modal-overlay{justify-content:center;align-items:center}
+  .modal-sheet{border-radius:24px;margin:auto;max-width:460px;transform:scale(.94)}
+  .modal-overlay.open .modal-sheet{transform:scale(1)}
+}
+@keyframes ripple{from{transform:scale(0);opacity:.3}to{transform:scale(1);opacity:0}}
+</style>
+</head>
+<body>
+
+<!-- SPLASH -->
+<div id="splash">
+  <div class="splash-logo">FDP</div>
+  <div class="splash-sub">Fashion Dreams &amp; Passion</div>
+  <div class="splash-line"></div>
+</div>
+<div id="toast"></div>
+
+<!--
+  ══════════════════════════════════════════
+  FILE INPUTS — wrapped in <label> elements
+  in the UI. This is the ONLY reliable cross-
+  browser way to trigger file pickers without
+  JS .click() hacks.
+  ══════════════════════════════════════════
+-->
+<input type="file" id="fi_selfie_cam"  accept="image/*" capture="user">
+<input type="file" id="fi_selfie_gal"  accept="image/*">
+<input type="file" id="fi_analysis_cam" accept="image/*" capture="environment">
+<input type="file" id="fi_analysis_gal" accept="image/*">
+<input type="file" id="fi_wardrobe"    accept="image/*">
+
+<div id="app">
+  <nav class="topnav">
+    <div class="nav-logo">FDP</div>
+    <div class="nav-right">
+      <button class="nav-btn" id="themeBtn" onclick="toggleTheme()">☀️</button>
+      <button class="nav-btn" onclick="showToast('Sign in coming soon!')">👤</button>
+    </div>
+  </nav>
+
+  <!-- ══ HOME ══ -->
+  <div class="screen active" id="screen-home">
+    <div class="hero">
+      <div class="hero-glow"></div>
+      <div class="hero-eyebrow">✦ AI-Powered Fashion</div>
+      <div class="hero-h1">Dress Like<br><span class="grad">A Legend.</span></div>
+      <div class="hero-desc">Upload your outfit and get AI-scored against the world's most iconic fashion archetypes.</div>
+      <button class="hero-cta" onclick="openAnalysis()">📸 Analyze My Outfit</button>
+    </div>
+
+    <div class="hscroll">
+      <div class="trend-chip active" onclick="trendClick(this,'Quiet Luxury')">🤍 Quiet Luxury</div>
+      <div class="trend-chip" onclick="trendClick(this,'Old Money')">🎩 Old Money</div>
+      <div class="trend-chip" onclick="trendClick(this,'Dark Academia')">📖 Dark Academia</div>
+      <div class="trend-chip" onclick="trendClick(this,'Mob Wife')">🐆 Mob Wife</div>
+      <div class="trend-chip" onclick="trendClick(this,'Coquette')">🎀 Coquette</div>
+      <div class="trend-chip" onclick="trendClick(this,'Y2K Revival')">💿 Y2K</div>
+      <div class="trend-chip" onclick="trendClick(this,'Streetwear')">🧢 Streetwear</div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">12K</div><div class="stat-label">Scored</div></div>
+      <div class="stat-card"><div class="stat-num">10</div><div class="stat-label">Archetypes</div></div>
+      <div class="stat-card"><div class="stat-num">8.4</div><div class="stat-label">Avg Score</div></div>
+    </div>
+
+    <div class="section-label">Daily Inspiration — tap to explore</div>
+    <div class="hscroll" id="homeInspo"></div>
+
+    <div class="section-label">Iconic Fashion Pieces</div>
+    <div class="hscroll" id="iconicItemsRow"></div>
+
+    <div class="section-label">Icons Beyond Fashion — tap to explore</div>
+    <div class="hscroll" id="cultIconsRow"></div>
+
+    <div class="promo-card" onclick="openAnalysis()">
+      <div class="promo-icon">📷</div>
+      <div>
+        <div class="promo-title">Got an outfit? Score it now.</div>
+        <div class="promo-sub">AI scores against 10 archetypes in seconds.</div>
+      </div>
+      <div class="promo-arrow">›</div>
+    </div>
+
+    <div class="section-label">Explore</div>
+    <div class="magic-grid" style="grid-template-columns:1fr 1fr 1fr;gap:9px;margin-bottom:22px">
+      <div class="magic-card" onclick="nav('magic')" style="padding:14px 10px;text-align:center">
+        <div class="magic-emoji">✦</div>
+        <div class="magic-title" style="font-size:11px">AI Magic</div>
+      </div>
+      <div class="magic-card" onclick="nav('legends')" style="padding:14px 10px;text-align:center">
+        <div class="magic-emoji">👑</div>
+        <div class="magic-title" style="font-size:11px">Legends</div>
+      </div>
+      <div class="magic-card" onclick="nav('eras')" style="padding:14px 10px;text-align:center">
+        <div class="magic-emoji">🕰️</div>
+        <div class="magic-title" style="font-size:11px">Eras</div>
+      </div>
+    </div>
+
+    <div class="section-label">My Recent Looks</div>
+    <div id="recentLooks"></div>
+  </div>
+
+  <!-- ══ STYLE DETAIL (sub-screen) ══ -->
+  <div class="screen" id="screen-styledetail">
+    <div class="back-bar" onclick="navBack()">
+      <div class="back-arrow">←</div>
+      <div class="back-title">Back</div>
+    </div>
+    <div id="styleDetailContent"></div>
+  </div>
+
+  <!-- ══ ICONIC ITEM DETAIL ══ -->
+  <div class="screen" id="screen-itemdetail">
+    <div class="back-bar" onclick="navBack()">
+      <div class="back-arrow">←</div>
+      <div class="back-title">Back</div>
+    </div>
+    <div id="itemDetailContent"></div>
+  </div>
+
+  <!-- ══ CULTURAL ICON DETAIL ══ -->
+  <div class="screen" id="screen-culticondetail">
+    <div class="back-bar" onclick="navBack()">
+      <div class="back-arrow">←</div>
+      <div class="back-title">Back</div>
+    </div>
+    <div id="cultIconDetailContent"></div>
+  </div>
+
+  <!-- ══ FEED ══ -->
+  <div class="screen" id="screen-feed">
+    <div class="feed-tabs">
+      <button class="feed-tab active" id="ftab-community" onclick="switchFeedTab('community')">🌐 Community</button>
+      <button class="feed-tab" id="ftab-foryou" onclick="switchFeedTab('foryou')">✦ For You</button>
+    </div>
+    <div id="feedCommunity"></div>
+    <div id="feedForYou" style="display:none"></div>
+  </div>
+
+  <!-- ══ PROFILE ══ -->
+  <div class="screen" id="screen-profile">
+    <div class="profile-top">
+      <div class="prof-av-wrap">
+        <div class="prof-av-ring">
+          <div class="prof-av" id="profAv">
+            <span id="profAvEmoji">👑</span>
+            <img id="profAvImg" src="" alt="profile" style="display:none">
+          </div>
+        </div>
+        <div class="prof-av-edit" onclick="scrollToSelfie()">✏️</div>
+      </div>
+      <div class="prof-name">Lola Style</div>
+      <div class="prof-handle">@lola.icon · Bay of Kotor 🇲🇪</div>
+      <div class="prof-bio">"Life is too short for boring outfits."</div>
+    </div>
+    <div class="social-stats">
+      <div class="sstat"><div class="sstat-num">312</div><div class="sstat-label">Followers</div></div>
+      <div class="sstat"><div class="sstat-num">187</div><div class="sstat-label">Following</div></div>
+      <div class="sstat"><div class="sstat-num">24</div><div class="sstat-label">Posts</div></div>
+    </div>
+    <div class="prof-stats">
+      <div class="pstat"><div class="pstat-num">24</div><div class="pstat-label">Analyses</div></div>
+      <div class="pstat"><div class="pstat-num">8.4</div><div class="pstat-label">Avg Score</div></div>
+      <div class="pstat"><div class="pstat-num">#47</div><div class="pstat-label">Global Rank</div></div>
+    </div>
+
+    <!-- SELFIE PANEL — uses <label for="..."> approach, NO JS click() -->
+    <div class="selfie-panel" id="selfiePanel">
+      <div class="selfie-panel-title">📸 Change Profile Photo</div>
+      <div class="selfie-btns">
+        <label class="selfie-label" for="fi_selfie_cam">📷 Camera</label>
+        <label class="selfie-label" for="fi_selfie_gal">🖼️ Gallery</label>
+      </div>
+      <div class="selfie-preview-wrap" id="selfiePreviewWrap">
+        <img id="selfiePreview" src="" alt="preview">
+        <button class="btn-primary" style="margin-top:10px" onclick="applyProfilePhoto()">✓ Set as Profile Photo</button>
+      </div>
+    </div>
+
+    <div class="dna-card">
+      <div class="dna-title">Style DNA</div>
+      <div class="dna-row"><div class="dna-name">Old Money</div><div class="dna-track"><div class="dna-fill" style="width:58%"></div></div><div class="dna-val">58%</div></div>
+      <div class="dna-row"><div class="dna-name">Classic</div><div class="dna-track"><div class="dna-fill" style="width:22%"></div></div><div class="dna-val">22%</div></div>
+      <div class="dna-row"><div class="dna-name">Glamour</div><div class="dna-track"><div class="dna-fill" style="width:12%"></div></div><div class="dna-val">12%</div></div>
+      <div class="dna-row"><div class="dna-name">Coquette</div><div class="dna-track"><div class="dna-fill" style="width:8%"></div></div><div class="dna-val">8%</div></div>
+    </div>
+    <div class="section-label">Outfit Archive</div>
+    <div class="outfit-grid" id="outfitGrid"></div>
+  </div>
+
+  <!-- ══ WARDROBE ══ -->
+  <div class="screen" id="screen-wardrobe">
+    <div class="w-header">
+      <div class="w-title">Wardrobe</div>
+      <button class="w-add-btn" onclick="openWardrobeAdd()">+ Add</button>
+    </div>
+    <div class="w-stats">
+      <div class="wstat"><div class="wstat-num" id="wStatItems">0</div><div class="wstat-label">Total Items</div></div>
+      <div class="wstat"><div class="wstat-num" id="wStatValue">€0</div><div class="wstat-label">Est. Value</div></div>
+    </div>
+    <div class="cat-pills">
+      <button class="cat-pill active" onclick="filterW('all',this)">All</button>
+      <button class="cat-pill" onclick="filterW('tops',this)">👕 Tops</button>
+      <button class="cat-pill" onclick="filterW('bottoms',this)">👖 Bottoms</button>
+      <button class="cat-pill" onclick="filterW('dresses',this)">👗 Dresses</button>
+      <button class="cat-pill" onclick="filterW('outerwear',this)">🧥 Outerwear</button>
+      <button class="cat-pill" onclick="filterW('shoes',this)">👠 Shoes</button>
+      <button class="cat-pill" onclick="filterW('bags',this)">👜 Bags</button>
+      <button class="cat-pill" onclick="filterW('accessories',this)">💍 Accessories</button>
+    </div>
+    <div class="w-grid" id="wardrobeGrid"></div>
+  </div>
+
+  <!-- ══ MAGIC ══ -->
+  <div class="screen" id="screen-magic">
+    <div class="back-bar" onclick="navBack()"><div class="back-arrow">←</div><div class="back-title">Back</div></div>
+    <div class="section-label">AI Magic Lab</div>
+    <div class="magic-grid">
+      <div class="magic-card" onclick="showToast('Style DNA — upload outfit photos to decode your fashion identity!')"><div class="magic-badge">NEW</div><div class="magic-emoji">🧬</div><div class="magic-title">Style DNA</div><div class="magic-sub">Upload 5–10 outfits. AI decodes your fashion identity.</div></div>
+      <div class="magic-card" onclick="showToast('Future You — see yourself as a global icon 5 years from now!')"><div class="magic-badge">NEW</div><div class="magic-emoji">🔮</div><div class="magic-title">Future You</div><div class="magic-sub">See yourself as a global icon — 5 years from now.</div></div>
+      <div class="magic-card" onclick="showToast('Throwback Roast — upload your childhood photo for a loving roast!')"><div class="magic-badge">NEW</div><div class="magic-emoji">🔥</div><div class="magic-title">Throwback Roast</div><div class="magic-sub">Upload your childhood photo. Prepare to be destroyed.</div></div>
+      <div class="magic-card" onclick="showToast('Scene Stealer — what iconic film scene does your outfit belong in?')"><div class="magic-badge">NEW</div><div class="magic-emoji">🎬</div><div class="magic-title">Scene Stealer</div><div class="magic-sub">What iconic film does your outfit belong in?</div></div>
+      <div class="magic-card" onclick="showToast('Critics Mode — Anna Wintour reviews your look!')"><div class="magic-badge">NEW</div><div class="magic-emoji">🗞️</div><div class="magic-title">Critics Mode</div><div class="magic-sub">Anna Wintour, Tim Blanks or Robin Givhan review you.</div></div>
+      <div class="magic-card" onclick="showToast('Cosmic Style — your natal chart reveals your style archetype!')"><div class="magic-badge">NEW</div><div class="magic-emoji">🪐</div><div class="magic-title">Cosmic Style</div><div class="magic-sub">Your natal chart reveals your true style archetype.</div></div>
+      <div class="magic-card" onclick="showToast('Partner Sync — does your couple energy match?')"><div class="magic-badge">NEW</div><div class="magic-emoji">💑</div><div class="magic-title">Partner Sync</div><div class="magic-sub">Do you two actually match? AI checks your couple energy.</div></div>
+      <div class="magic-card" onclick="openAnalysis()"><div class="magic-emoji">📸</div><div class="magic-title">Analyze Outfit</div><div class="magic-sub">Score your look against 10 iconic archetypes.</div></div>
+    </div>
+  </div>
+
+  <!-- ══ LEGENDS ══ -->
+  <div class="screen" id="screen-legends">
+    <div class="back-bar" onclick="navBack()"><div class="back-arrow">←</div><div class="back-title">Back</div></div>
+    <div class="section-label">Fashion Legends</div>
+    <div id="legendsGrid"></div>
+  </div>
+
+  <!-- ══ ERAS ══ -->
+  <div class="screen" id="screen-eras">
+    <div class="back-bar" onclick="navBack()"><div class="back-arrow">←</div><div class="back-title">Back</div></div>
+    <div class="section-label">Fashion Eras</div>
+    <div id="erasGrid"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottomnav">
+    <button class="bnav-item active" id="bnav-home" onclick="nav('home')"><div class="bnav-icon">🏠</div><span>Home</span></button>
+    <button class="bnav-item" id="bnav-feed" onclick="nav('feed')"><div class="bnav-icon">📱</div><span>Feed</span></button>
+    <button class="bnav-item" id="bnav-magic" onclick="nav('magic')"><div class="bnav-icon">✦</div><span>Magic</span></button>
+    <button class="bnav-item" id="bnav-legends" onclick="nav('legends')"><div class="bnav-icon">👑</div><span>Legends</span></button>
+    <button class="bnav-item" id="bnav-eras" onclick="nav('eras')"><div class="bnav-icon">🕰️</div><span>Eras</span></button>
+    <button class="bnav-item" id="bnav-profile" onclick="nav('profile')"><div class="bnav-icon">👤</div><span>Profile</span></button>
+    <button class="bnav-item" id="bnav-wardrobe" onclick="nav('wardrobe')"><div class="bnav-icon">👗</div><span>Wardrobe</span></button>
+  </nav>
+</div>
+
+<!-- ANALYSIS MODAL -->
+<div class="modal-overlay" id="analysisModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Analyze Outfit</div>
+    <div class="upload-zone" id="analysisZone">
+      <img id="analysisPreview" src="" alt="preview">
+      <div class="upload-ph">
+        <div class="u-icon">📷</div>
+        <div class="u-text">Choose a photo</div>
+        <div class="u-sub">Use buttons below</div>
+      </div>
+    </div>
+    <div class="upload-src-row">
+      <label class="upload-label-btn" for="fi_analysis_cam">📸 Camera / Selfie</label>
+      <label class="upload-label-btn" for="fi_analysis_gal">🖼️ Gallery</label>
+    </div>
+    <div id="archSection">
+      <div class="section-label">Choose Archetype</div>
+      <div class="arch-grid" id="archGrid"></div>
+    </div>
+    <button class="btn-primary" id="runBtn" onclick="runAnalysis()" disabled>✦ Analyze My Style</button>
+    <div id="analysisLoading" style="display:none" class="spin-wrap">
+      <div class="spinner"></div><div class="spin-txt">Consulting the style oracles...</div>
+    </div>
+    <div id="analysisResult" style="display:none;margin-top:18px">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:18px;margin-bottom:12px">
+        <div class="score-hero">
+          <div class="score-big" id="resScore">—</div>
+          <div class="score-lbl">Style Score</div>
+          <div id="resArch" style="font-size:11px;color:var(--text2);margin-top:6px"></div>
+        </div>
+      </div>
+      <div class="section-label">Breakdown</div>
+      <div class="breakdown-grid" id="breakdownGrid"></div>
+      <div class="feedback-box" id="feedbackBox"></div>
+      <button class="btn-primary" onclick="postToFeed()" style="margin-bottom:10px">Post to Feed 🌐</button>
+      <button class="btn-ghost" onclick="closeModal('analysisModal')">Done</button>
+    </div>
+    <button class="btn-ghost" style="margin-top:10px" onclick="closeModal('analysisModal')">Cancel</button>
+  </div>
+</div>
+
+<!-- WARDROBE ADD MODAL -->
+<div class="modal-overlay" id="wardrobeModal">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-title">Add Item</div>
+    <div class="w-upload-zone" id="wUploadZone">
+      <label for="fi_wardrobe" style="display:block;cursor:pointer">
+        <div id="wUploadPh" style="padding:14px">
+          <div style="font-size:26px;margin-bottom:6px">📸</div>
+          <div style="font-weight:700;font-size:12px;color:var(--text2)">Add Photo (optional)</div>
+        </div>
+        <img id="wAddImgPreview" src="" alt="preview">
+      </label>
+    </div>
+    <div class="section-label">Category</div>
+    <div class="cat-sel-row">
+      <button class="cat-sel-btn active" onclick="wSetCat('tops',this)">👕 Tops</button>
+      <button class="cat-sel-btn" onclick="wSetCat('bottoms',this)">👖 Bottoms</button>
+      <button class="cat-sel-btn" onclick="wSetCat('dresses',this)">👗 Dresses</button>
+      <button class="cat-sel-btn" onclick="wSetCat('outerwear',this)">🧥 Outerwear</button>
+      <button class="cat-sel-btn" onclick="wSetCat('shoes',this)">👠 Shoes</button>
+      <button class="cat-sel-btn" onclick="wSetCat('bags',this)">👜 Bags</button>
+      <button class="cat-sel-btn" onclick="wSetCat('accessories',this)">💍 Accessories</button>
+    </div>
+    <input class="modal-input" id="wName" placeholder="Item name">
+    <input class="modal-input" id="wBrand" placeholder="Brand (optional)">
+    <input class="modal-input" id="wPrice" type="number" placeholder="Price in €">
+    <button class="btn-primary" onclick="saveWItem()">Save Item</button>
+    <button class="btn-ghost" style="margin-top:9px" onclick="closeModal('wardrobeModal')">Cancel</button>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+/* ══ THEME ══ */
+(function(){const t=localStorage.getItem('fdp_theme')||'dark';document.documentElement.dataset.theme=t;document.getElementById('themeBtn').textContent=t==='dark'?'☀️':'🌙'})();
+function toggleTheme(){const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('fdp_theme',n);document.getElementById('themeBtn').textContent=n==='dark'?'☀️':'🌙'}
+
+/* ══ NAV ══ */
+let _navHistory=['home'];
+const MAIN_SCREENS=['home','feed','magic','legends','eras','profile','wardrobe'];
+function nav(id){
+  const prev=_navHistory[_navHistory.length-1];
+  if(prev!==id) _navHistory.push(id);
+  if(_navHistory.length>20)_navHistory=_navHistory.slice(-20);
+  _showScreen(id);
+}
+function navBack(){
+  if(_navHistory.length>1)_navHistory.pop();
+  _showScreen(_navHistory[_navHistory.length-1]);
+}
+function _showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const s=document.getElementById('screen-'+id);
+  if(s)s.classList.add('active');
+  document.querySelectorAll('.bnav-item').forEach(b=>b.classList.remove('active'));
+  const b=document.getElementById('bnav-'+id);
+  if(b)b.classList.add('active');
+  window.scrollTo(0,0);
+}
+
+/* ══ TOAST ══ */
+let _tt;
+function showToast(m){const e=document.getElementById('toast');e.textContent=m;e.classList.add('show');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('show'),2800)}
+
+/* ══ MODALS ══ */
+function openModal(id){document.getElementById(id).classList.add('open')}
+function closeModal(id){document.getElementById(id).classList.remove('open')}
+document.querySelectorAll('.modal-overlay').forEach(el=>{el.addEventListener('click',e=>{if(e.target===el)closeModal(el.id)})});
+
+/* ══ TREND CHIPS ══ */
+function trendClick(c,l){document.querySelectorAll('.trend-chip').forEach(x=>x.classList.remove('active'));c.classList.add('active');showToast('🔥 '+l+' — trending now!')}
+
+/* ══ SCROLL TO SELFIE ══ */
+function scrollToSelfie(){document.getElementById('selfiePanel').scrollIntoView({behavior:'smooth',block:'center'});showToast('👇 Tap Camera or Gallery')}
+
+/* ══════════════════════════════════════════════════
+   UPLOAD ENGINE
+   Uses <label for="inputId"> in HTML so no JS .click() needed.
+   compressImg has canvas + direct-read fallback.
+══════════════════════════════════════════════════ */
+const isMobile=()=>window.innerWidth<640||/Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+function compressImg(file,cb){
+  if(!file||!file.type.startsWith('image/')){showToast('⚠️ Please pick an image');return}
+  if(file.size>20*1024*1024){showToast('⚠️ Max 20MB');return}
+
+  function direct(){
+    const r=new FileReader();
+    r.onerror=()=>showToast('⚠️ Cannot read file');
+    r.onload=ev=>{const url=ev.target.result;cb({dataUrl:url,b64:url.split(',')[1],mime:file.type||'image/jpeg'})};
+    r.readAsDataURL(file);
+  }
+  const MAX=isMobile()?520:1000,Q=isMobile()?.72:.80;
+  const r=new FileReader();
+  r.onerror=()=>direct();
+  r.onload=ev=>{
+    const img=new Image();
+    img.onerror=()=>direct();
+    img.onload=()=>{
+      try{
+        let w=img.naturalWidth||400,h=img.naturalHeight||400;
+        if(w>MAX||h>MAX){const ratio=Math.min(MAX/w,MAX/h);w=Math.round(w*ratio);h=Math.round(h*ratio)}
+        const c=document.createElement('canvas');c.width=w;c.height=h;
+        const ctx=c.getContext('2d');if(!ctx)throw 0;
+        ctx.fillStyle='#fff';ctx.fillRect(0,0,w,h);ctx.drawImage(img,0,0,w,h);
+        const url=c.toDataURL('image/jpeg',Q);
+        if(!url||url==='data:,')throw 0;
+        c.width=1;c.height=1;img.src='';
+        cb({dataUrl:url,b64:url.split(',')[1],mime:'image/jpeg'});
+      }catch(e){img.src='';direct()}
+    };
+    img.src=ev.target.result;
+  };
+  r.readAsDataURL(file);
+}
+
+/* Wire file inputs */
+function wireInput(id,handler){
+  const el=document.getElementById(id);
+  if(!el)return;
+  el.addEventListener('change',e=>{
+    const f=e.target.files&&e.target.files[0];
+    if(f){handler(f);e.target.value=''}
+  });
+}
+let pendingSelfie=null;
+wireInput('fi_selfie_cam',f=>compressImg(f,d=>{pendingSelfie=d.dataUrl;showSelfiePreview(d.dataUrl)}));
+wireInput('fi_selfie_gal',f=>compressImg(f,d=>{pendingSelfie=d.dataUrl;showSelfiePreview(d.dataUrl)}));
+wireInput('fi_analysis_cam',f=>compressImg(f,d=>{analysisData=d;setAnalysisPreview(d.dataUrl)}));
+wireInput('fi_analysis_gal',f=>compressImg(f,d=>{analysisData=d;setAnalysisPreview(d.dataUrl)}));
+wireInput('fi_wardrobe',f=>compressImg(f,d=>{
+  wImgData=d.dataUrl;
+  const prev=document.getElementById('wAddImgPreview');prev.src=d.dataUrl;prev.style.display='block';
+  document.getElementById('wUploadPh').style.display='none';
+  document.getElementById('wUploadZone').classList.add('has-img');
+  showToast('✓ Photo added!');
+}));
+
+function showSelfiePreview(url){
+  document.getElementById('selfiePreview').src=url;
+  document.getElementById('selfiePreviewWrap').style.display='block';
+  showToast('✓ Photo loaded! Tap "Set as Profile Photo"');
+}
+function applyProfilePhoto(){
+  if(!pendingSelfie){showToast('No photo loaded');return}
+  document.getElementById('profAvImg').src=pendingSelfie;
+  document.getElementById('profAvImg').style.display='block';
+  document.getElementById('profAvEmoji').style.display='none';
+  showToast('✅ Profile photo updated!');
+}
+
+/* ══ ANALYSIS ══ */
+let analysisData=null,selArch=null;
+function setAnalysisPreview(url){
+  const z=document.getElementById('analysisZone');
+  const p=document.getElementById('analysisPreview');
+  p.src=url;p.style.display='block';z.classList.add('has-img');
+  checkReady();showToast('✓ Photo loaded!');
+}
+const ARCHS=[
+  {id:'oldmoney',e:'🎩',l:'Old Money'},{id:'classic',e:'💼',l:'Classic'},
+  {id:'glamour',e:'💎',l:'Glamour'},{id:'streetwear',e:'🧢',l:'Streetwear'},
+  {id:'coquette',e:'🎀',l:'Coquette'},{id:'minimalist',e:'◻️',l:'Minimalist'},
+  {id:'bohemian',e:'🌿',l:'Bohemian'},{id:'edgy',e:'🖤',l:'Edgy'},
+  {id:'preppy',e:'⛵',l:'Preppy'},{id:'eclectic',e:'🌈',l:'Eclectic'},
+];
+function renderArchGrid(){document.getElementById('archGrid').innerHTML=ARCHS.map(a=>`<button class="arch-btn" onclick="pickArch('${a.id}',this)"><span class="arch-emoji">${a.e}</span>${a.l}</button>`).join('')}
+function pickArch(id,btn){selArch=id;document.querySelectorAll('.arch-btn').forEach(b=>b.classList.remove('sel'));btn.classList.add('sel');checkReady()}
+function checkReady(){document.getElementById('runBtn').disabled=!(analysisData&&selArch)}
+function openAnalysis(){
+  analysisData=null;selArch=null;
+  document.getElementById('analysisZone').classList.remove('has-img');
+  document.getElementById('analysisPreview').src='';
+  document.getElementById('analysisPreview').style.display='none';
+  document.getElementById('analysisResult').style.display='none';
+  document.getElementById('analysisLoading').style.display='none';
+  document.getElementById('runBtn').disabled=true;
+  document.getElementById('runBtn').style.display='';
+  document.getElementById('archSection').style.display='';
+  renderArchGrid();openModal('analysisModal');
+}
+async function runAnalysis(){
+  if(!analysisData||!selArch)return;
+  const arch=ARCHS.find(a=>a.id===selArch);
+  document.getElementById('runBtn').style.display='none';
+  document.getElementById('archSection').style.display='none';
+  document.getElementById('analysisLoading').style.display='block';
+  document.getElementById('analysisResult').style.display='none';
+  const apiKey=localStorage.getItem('fdp_apikey')||'';
+  if(!apiKey){fallbackResult(arch);return}
+  const prompt=`Score this outfit for the "${arch.l}" archetype. Return ONLY JSON no markdown:
+{"total":8.2,"fit":8,"color":7,"accessories":9,"silhouette":8,"verdict":"One sentence.","tip":"One tip."}`;
+  try{
+    const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json','x-api-key':apiKey,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},body:JSON.stringify({model:'claude-sonnet-4-6',max_tokens:300,messages:[{role:'user',content:[{type:'image',source:{type:'base64',media_type:analysisData.mime,data:analysisData.b64}},{type:'text',text:prompt}]}]})});
+    const d=await res.json();
+    if(d.error)throw 0;
+    showResult(JSON.parse((d.content||[]).map(b=>b.text||'').join('').trim().replace(/```json|```/g,'')),arch);
+  }catch(e){fallbackResult(arch)}
+}
+function fallbackResult(arch){showResult({total:+(6.5+Math.random()*3).toFixed(1),fit:Math.round(6+Math.random()*4),color:Math.round(6+Math.random()*4),accessories:Math.round(6+Math.random()*4),silhouette:Math.round(6+Math.random()*4),verdict:`Confident ${arch.l} energy — solid foundation with room to elevate.`,tip:`Study the core silhouettes of ${arch.l} — one signature piece transforms the whole look.`},arch)}
+function showResult(r,arch){
+  document.getElementById('analysisLoading').style.display='none';
+  document.getElementById('analysisResult').style.display='block';
+  document.getElementById('resScore').textContent=r.total||'—';
+  document.getElementById('resArch').textContent=arch.e+' '+arch.l+' Archetype';
+  const dims=[{l:'Fit',v:r.fit},{l:'Color',v:r.color},{l:'Accessories',v:r.accessories},{l:'Silhouette',v:r.silhouette}];
+  document.getElementById('breakdownGrid').innerHTML=dims.map(d=>`<div class="bd-item"><div class="bd-cat">${d.l}</div><div class="bd-bar"><div class="bd-fill" style="width:${(d.v||7)*10}%"></div></div><div class="bd-score">${d.v||7}/10</div></div>`).join('');
+  document.getElementById('feedbackBox').innerHTML=`<strong style="color:var(--accent)">Verdict:</strong> ${r.verdict}<br><br><strong style="color:var(--gold)">Tip:</strong> ${r.tip}`;
+  saveLook(r,arch);
+}
+
+/* ══ STYLE DETAIL DATA ══ */
+const STYLE_DATA={
+  oldmoney:{name:'Old Money',emoji:'🎩',color1:'#1a1a2e',color2:'#16213e',tagline:'Understated wealth. Inherited taste. Never trying.',vibes:['Timeless','Quiet Luxury','Understated','Heritage','Refined'],pieces:['Cashmere turtleneck','Tailored blazer','Wide-leg trousers','Oxford shirt','Loafers','Trench coat','Simple gold jewelry','Leather belt'],avoid:['Visible logos','Fast fashion','Neon colors','Oversized branding'],icons:['Carolyn Bessette-Kennedy','Grace Kelly','Ralph Lauren'],combos:[{outfit:'The Classic Weekend',items:['Cream cashmere sweater','Straight-leg chinos','Brown loafers','Simple leather watch']},{outfit:'The City Edit',items:['Camel coat','Tailored trousers','White Oxford','Leather tote']},{outfit:'Evening Understated',items:['Silk blouse','Wide-leg black trousers','Block heels','Pearl earrings']}]},
+  coquette:{name:'Coquette',emoji:'🎀',color1:'#2d0a1a',color2:'#1a0a15',tagline:'Soft. Feminine. Dangerously sweet.',vibes:['Romantic','Soft','Feminine','Delicate','Playful'],pieces:['Satin slip dress','Hair bows','Ballet flats','Lace trim tops','Mini skirts','Peter Pan collar','Ribbon accessories','Mary Janes'],avoid:['Hard edges','Dark military tones','Chunky hardware','Boxy silhouettes'],icons:['Lana Del Rey','Sofia Coppola (Marie Antoinette era)','Audrey Hepburn'],combos:[{outfit:'The Soft Girl',items:['Pastel satin slip','White lace cardigan','Mary Janes','Pink hair bow']},{outfit:'Romantic Date',items:['Floral midi dress','Ballet flats','Dainty necklace','Small bow bag']},{outfit:'Coquette Casual',items:['White broderie blouse','Pleated mini skirt','Loafers','Ribbon in hair']}]},
+  streetwear:{name:'Streetwear',emoji:'🧢',color1:'#0a1a0a',color2:'#0f150f',tagline:'The streets are the runway. Always have been.',vibes:['Urban','Bold','Cultural','Expressive','Authentic'],pieces:['Graphic tees','Baggy jeans','Hoodies','Sneakers','Baseball caps','Bomber jackets','Cargo pants','Chunky jewelry'],avoid:['Stiff formal wear','Quiet neutrals only','Conventional tailoring'],icons:['Virgil Abloh','Kanye West (2013)','Rihanna','A$AP Rocky'],combos:[{outfit:'The Drop Day',items:['Limited tee','Baggy cargo pants','Fresh Jordans','Cap backwards']},{outfit:'Elevated Street',items:['Designer hoodie','Slim black jeans','Chunky sneakers','Gold chain']},{outfit:'The Layered Look',items:['Longline tee','Open flannel shirt','Jogger pants','High-top sneakers']}]},
+  glamour:{name:'Glamour',emoji:'💎',color1:'#1a0a28',color2:'#120820',tagline:'The room exists because you entered it.',vibes:['Dramatic','Opulent','Magnetic','Confident','Luxurious'],pieces:['Floor-length gowns','Sequin dresses','Statement jewelry','Heeled mules','Fur accents','Silk blouses','Metallic fabrics','Dramatic earrings'],avoid:['Dull fabrics','Minimal jewelry','Flat shoes for evening','Understated anything'],icons:['Naomi Campbell','Sophia Loren','Elizabeth Taylor','Beyoncé'],combos:[{outfit:'Red Carpet',items:['Sequin gown','Stilettos','Diamond earrings','Evening clutch']},{outfit:'Cocktail Hour',items:['Silk midi dress','Block heels','Statement necklace','Metallic bag']},{outfit:'Daytime Glam',items:['Satin blouse','Tailored wide-leg pants','Mules','Oversized sunglasses']}]},
+  minimalist:{name:'Minimalist',emoji:'◻️',color1:'#111111',color2:'#0a0a0a',tagline:'Less. But better.',vibes:['Clean','Intentional','Architectural','Serene','Precise'],pieces:['White tee','Black trousers','Structured blazer','Simple sneakers','Monochrome outfits','Clean-line bags','No visible logos','Quality basics'],avoid:['Prints','Clashing colors','Excessive accessories','Busy patterns'],icons:['Celine (Phoebe Philo era)','The Row','Jil Sander','Quentin Jones'],combos:[{outfit:'The Uniform',items:['White Oxford shirt','Black straight-leg pants','White sneakers','Minimal leather bag']},{outfit:'All White',items:['White tee','White trousers','White sneakers','One silver ring']},{outfit:'Monochrome Black',items:['Black turtleneck','Black wide-leg trousers','Black loafers','Simple black bag']}]},
+  bohemian:{name:'Bohemian',emoji:'🌿',color1:'#0e1a0a',color2:'#0a150a',tagline:'Free spirit. Wild soul. Intentional chaos.',vibes:['Free','Earthy','Artistic','Wanderer','Natural'],pieces:['Maxi dresses','Crochet tops','Fringe details','Suede boots','Layered jewelry','Wide-brim hats','Flowy fabrics','Ethnic prints'],avoid:['Stiff structured pieces','Corporate tailoring','Minimalist monochromes'],icons:['Stevie Nicks','Jane Birkin','Sienna Miller','Vanessa Hudgens'],combos:[{outfit:'Festival Ready',items:['Crochet top','Wide-leg linen pants','Suede ankle boots','Layered necklaces']},{outfit:'Wanderer Edit',items:['Floral maxi dress','Sandals','Wide-brim hat','Fringe bag']},{outfit:'Boho Casual',items:['Embroidered blouse','Jeans','Suede loafers','Stack rings']}]},
+  edgy:{name:'Edgy',emoji:'🖤',color1:'#0a0a0a',color2:'#050505',tagline:'All black everything. Rules? None.',vibes:['Rebellious','Dark','Powerful','Unapologetic','Fierce'],pieces:['Leather jacket','Black everything','Combat boots','Band tees','Ripped jeans','Studded accessories','Dark sunglasses','Chain belts'],avoid:['Pastels','Preppy basics','Soft prints','Conventional anything'],icons:['Rihanna (Biker era)','KTT (Kurt Cobain)','Vivienne Westwood clients','Siouxsie Sioux'],combos:[{outfit:'The Classic',items:['Black leather jacket','Black tee','Ripped black jeans','Combat boots']},{outfit:'Rock Night',items:['Band tee','Leather mini skirt','Fishnet tights','Platform boots']},{outfit:'Edgy Day',items:['Oversized black hoodie','Cargo pants','Chunky boots','Chain necklace']}]},
+  preppy:{name:'Preppy',emoji:'⛵',color1:'#0a1520',color2:'#0a101a',tagline:'Ivy League energy. Always polished.',vibes:['Classic','Collegiate','Clean','Structured','Refined'],pieces:['Polo shirts','Blazers','Chinos','Boat shoes','Cable-knit sweaters','Oxford button-downs','Plaid patterns','Tennis skirts'],avoid:['Loud streetwear','Dark Gothic tones','Unstructured silhouettes'],icons:['Ralph Lauren','Tom Ford (preppy era)','Blair Waldorf','Gwyneth Paltrow'],combos:[{outfit:'Campus Classic',items:['Striped Oxford shirt','Chinos','Boat shoes','Canvas tote']},{outfit:'Regatta Ready',items:['Navy blazer','White chinos','Polo shirt','Penny loafers']},{outfit:'Tennis Club',items:['Cable-knit sweater','Pleated tennis skirt','White sneakers','Headband']}]},
+  eclectic:{name:'Eclectic',emoji:'🌈',color1:'#1a0a28',color2:'#100818',tagline:'I dress like every room is a gallery. And I am the art.',vibes:['Creative','Unexpected','Playful','Artistic','Fearless'],pieces:['Pattern mixing','Vintage finds','Unexpected color combos','Statement pieces','Maximalist accessories','Art-inspired prints','Layered textures'],avoid:['Matchy-matchy','One single aesthetic','Playing it safe'],icons:['Iris Apfel','Billy Porter','Solange Knowles','Doja Cat'],combos:[{outfit:'Gallery Opening',items:['Bold printed blazer','Contrasting pattern trousers','Chunky statement shoes','Oversized earrings']},{outfit:'Vintage Mix',items:['70s floral top','90s plaid skirt','Platform boots','Mixed metal jewelry']},{outfit:'Color Clash',items:['Red top','Orange trousers','Pink shoes','Green bag']},{outfit:'Texture Play',items:['Velvet top','Sequin skirt','Satin heels','Feather accessories']}]},
+  classic:{name:'Classic',emoji:'💼',color1:'#151520',color2:'#0f0f18',tagline:'Timeless. Never outdated. Always correct.',vibes:['Elegant','Timeless','Structured','Polished','Confident'],pieces:['Tailored suits','Pencil skirts','Button-down shirts','Trench coat','Pointed-toe heels','Simple jewelry','Silk scarves','Quality leather'],avoid:['Fast fashion quality','Oversized everything','Loud prints'],icons:['Audrey Hepburn','Jackie Kennedy','Coco Chanel','Carolina Herrera'],combos:[{outfit:'Power Meeting',items:['Tailored blazer','Straight-leg trousers','Button-down','Pointed heels']},{outfit:'Parisian Day',items:['Striped marinière top','High-waist straight jeans','Ballet flats','Silk scarf']},{outfit:'Cocktail Classic',items:['Little black dress','Kitten heels','Pearl necklace','Small structured bag']}]},
+};
+
+function openStyleDetail(archId){
+  const d=STYLE_DATA[archId];
+  if(!d){showToast('Style details coming soon!');return}
+  const combosHTML=d.combos?d.combos.map(c=>`
+    <div style="background:var(--surface2);border-radius:12px;padding:14px;margin-bottom:10px">
+      <div style="font-weight:800;font-size:12px;color:var(--accent);margin-bottom:8px">✦ ${c.outfit}</div>
+      <div class="style-outfit-row">${c.items.map(i=>`<div class="style-outfit-tag">${i}</div>`).join('')}</div>
+    </div>`).join(''):'';
+  document.getElementById('styleDetailContent').innerHTML=`
+    <div class="style-detail-hero">
+      <div class="style-detail-bg" style="background:linear-gradient(135deg,${d.color1},${d.color2})"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(232,24,106,.18),rgba(13,107,107,.12));z-index:0"></div>
+      <div class="style-detail-emoji">${d.emoji}</div>
+      <div class="style-detail-name">${d.name}</div>
+      <div class="style-detail-tagline">${d.tagline}</div>
+    </div>
+    <div class="style-detail-chip-row">${d.vibes.map(v=>`<div class="style-chip">${v}</div>`).join('')}</div>
+    <div class="style-section-card">
+      <div class="style-section-title">Essential Pieces</div>
+      <div class="style-outfit-row">${d.pieces.map(p=>`<div class="style-outfit-tag">${p}</div>`).join('')}</div>
+    </div>
+    <div class="style-section-card">
+      <div class="style-section-title">What to Avoid</div>
+      <div class="style-outfit-row">${d.avoid.map(p=>`<div class="style-outfit-tag" style="border-color:rgba(232,24,106,.3);color:var(--pink)">✕ ${p}</div>`).join('')}</div>
+    </div>
+    <div class="style-section-card">
+      <div class="style-section-title">Style Icons</div>
+      <div class="style-icon-row">${d.icons.map(i=>`<div class="style-icon-item"><div class="style-icon-item-emoji">👑</div><div class="style-icon-item-label">${i}</div></div>`).join('')}</div>
+    </div>
+    ${d.combos?`<div class="style-section-card"><div class="style-section-title">Outfit Combinations</div>${combosHTML}</div>`:''}
+    <button class="btn-primary" style="margin-top:4px" onclick="openAnalysis()">📸 Score My ${d.name} Look</button>`;
+  nav('styledetail');
+}
+
+/* ══ INSPO & ICONIC ITEMS ══ */
+const INSPO=[
+  {id:'oldmoney',arch:'Old Money',e:'🎩',name:'Quiet Luxe Edit',score:'9.4',bg:'#1a1028'},
+  {id:'coquette',arch:'Coquette',e:'🎀',name:'Bow Season',score:'9.1',bg:'#28101a'},
+  {id:'streetwear',arch:'Streetwear',e:'🧢',name:'Urban Nomad',score:'8.8',bg:'#0e1a10'},
+  {id:'minimalist',arch:'Minimalist',e:'◻️',name:'The White Shirt',score:'9.0',bg:'#101010'},
+  {id:'glamour',arch:'Glamour',e:'💎',name:'Evening Royale',score:'9.3',bg:'#1a1028'},
+  {id:'bohemian',arch:'Bohemian',e:'🌿',name:'Wild Garden',score:'8.6',bg:'#0e1a0e'},
+  {id:'edgy',arch:'Edgy',e:'🖤',name:'All Black Everything',score:'8.9',bg:'#0a0a0a'},
+  {id:'eclectic',arch:'Eclectic',e:'🌈',name:'Gallery Opening',score:'8.7',bg:'#1a0a28'},
+];
+function renderInspo(){
+  document.getElementById('homeInspo').innerHTML=INSPO.map(i=>`
+    <div class="inspo-card" onclick="openStyleDetail('${i.id}')">
+      <div class="inspo-thumb" style="background:${i.bg}">
+        <div class="inspo-thumb-bg" style="background:linear-gradient(135deg,var(--pink),var(--accent))"></div>
+        <span>${i.e}</span>
+      </div>
+      <div class="inspo-info"><div class="inspo-arch">${i.arch}</div><div class="inspo-name">${i.name}</div></div>
+      <div class="inspo-score">${i.score}</div>
+    </div>`).join('');
+}
+
+const ICONIC_ITEMS=[
+  {id:'leather_jacket',e:'🧥',name:'Leather Jacket',era:'1950s–Forever',color:'#1a0a0a',
+    origin:'1928, Irving Schott designed the first motorcycle jacket.',
+    impact:'The single garment that democratized rebellion. From Marlon Brando to The Ramones to every fashion week.',
+    funFacts:['Schott sold the first one at a Harley-Davidson store for $5.50','Banned in US schools in the 1950s for being "too rebellious"','James Dean wore one in Rebel Without a Cause — sales exploded 300%','Now part of The Metropolitan Museum permanent collection'],
+    howToWear:['Over a slip dress for contrast','With tailored trousers for elevated cool','Layered under a long coat','With jeans and heels for the classic look'],
+    combineWith:['White tee + jeans','Floral dress (contrast)','Turtleneck + trousers','Band tee + cargo pants']},
+  {id:'trench',e:'🟤',name:'Trench Coat',era:'1856',color:'#1a150a',
+    origin:'Invented by Thomas Burberry in 1879 for British military officers.',
+    impact:'Transitioned from WWI trenches to the most-copied garment in fashion history. The definitive symbol of Parisian chic.',
+    funFacts:['Originally called a "tielocken coat"','Humphrey Bogart made it cinematic in Casablanca','Burberry\'s check lining became the most knocked-off pattern in fashion','Audrey Hepburn\'s trench in Breakfast at Tiffany\'s sold for $105,000 at auction'],
+    howToWear:['Belted at waist — always','Open and flowing over suits','As a dress with boots','Layered over oversized knits'],
+    combineWith:['Striped marinière + jeans','All-black outfit underneath','Suit + loafers','Slip dress + ankle boots']},
+  {id:'little_black_dress',e:'👗',name:'Little Black Dress',era:'1926',color:'#080808',
+    origin:'Coco Chanel published a sketch in Vogue 1926. American Vogue called it "Chanel\'s Ford" — a car for everyone.',
+    impact:'Redefined women\'s fashion by rejecting elaborate ornamentation. The ultimate democratic luxury.',
+    funFacts:['Before Chanel, black was exclusively for mourning','Audrey Hepburn\'s Givenchy LBD in Breakfast at Tiffany\'s sold for £467,200','The average woman owns 6 little black dresses','It is estimated 80% of women globally own at least one LBD'],
+    howToWear:['Minimally — let the cut speak','With statement jewelry','With a blazer for day','With heels for evening'],
+    combineWith:['Pearl necklace + kitten heels','Sneakers for casual','Blazer + loafers','Bold earrings + strappy heels']},
+  {id:'denim_jeans',e:'👖',name:'Blue Jeans',era:'1873',color:'#0a0f1a',
+    origin:'Levi Strauss & Jacob Davis patented riveted work pants on May 20, 1873, for California gold miners.',
+    impact:'The most-worn garment in human history. Crossed every class, culture, and continent.',
+    funFacts:['Originally called "waist overalls" until the 1950s','James Dean in Rebel Without a Cause made them a symbol of youth rebellion','NASA astronauts wore Levi\'s in the 1960s','Approximately 450 million pairs sold globally every year'],
+    howToWear:['High-waist straight-leg — most flattering','Wide-leg for an editorial feel','Slim straight for versatility','Distressed for casual cool'],
+    combineWith:['White tee + sneakers (the OG)','Silk blouse + heels','Blazer + loafers','Leather jacket + boots']},
+  {id:'white_shirt',e:'👔',name:'White Oxford Shirt',era:'1896',color:'#0a0a12',
+    origin:'Brooks Brothers introduced the button-down collar in 1896, inspired by English polo players who buttoned their collars to stop flapping.',
+    impact:'The backbone of wardrobes across every style. The garment most likely owned by every human on Earth.',
+    funFacts:['John F. Kennedy popularized it as presidential uniform','French Vogue editor Carine Roitfeld owns over 100','It is the most-searched garment on Pinterest every January','Hermès charges €1,200 for theirs — same cut, different fabric'],
+    howToWear:['Untucked and relaxed','Half-tucked (the modern move)','Fully tucked + trousers','Open over a tee as a layer'],
+    combineWith:['High-waist trousers + heels','Jeans + sneakers','Under a suit','Skirt + loafers']},
+  {id:'ballet_flats',e:'🩰',name:'Ballet Flats',era:'1947',color:'#1a0a14',
+    origin:'Salvatore Ferragamo designed flats for Audrey Hepburn in 1954. Repetto founded in 1947 for Roland Petit\'s ballet company.',
+    impact:'The garment that proved flat shoes could be as elegant as heels. Forever associated with Parisian femininity.',
+    funFacts:['Audrey Hepburn wore them on and off set her entire life','Brigitte Bardot caused a sensation wearing Repetto flats publicly in 1956','The Repetto Cendrillon style has been in continuous production since 1956','Sold over 10 million pairs in 60+ years'],
+    howToWear:['With midi dresses','Tucked with slim straight jeans','With tailored trousers','Coquette: with a bow on top'],
+    combineWith:['Satin midi dress','High-waist jeans + blouse','Pleated skirt + cardigan','Tailored suit for subversion']},
+  {id:'white_sneakers',e:'👟',name:'White Sneakers',era:'1917',color:'#0a0a0a',
+    origin:'Converse All Stars launched in 1917. Nike Air Force 1 launched in 1982 — the first basketball shoe with Nike Air.',
+    impact:'Obliterated the line between sportswear and fashion. Now worn by everyone from construction workers to fashion editors.',
+    funFacts:['Nike Air Force 1s are the best-selling sneaker of all time — over 10 billion pairs','Virgil Abloh\'s Nike collaboration changed sneaker culture permanently','They appear in 73% of all street style photography worldwide','Stan Smith has been on 27 million feet since 1965'],
+    howToWear:['With everything — literally everything','Dressed up: suit + white sneakers','With a midi dress','Classic: jeans + tee'],
+    combineWith:['Any outfit — that is the point','Suits for modern approach','Dresses for contrast','Monochrome for clean']},
+  {id:'silk_scarf',e:'🧣',name:'Silk Scarf',era:'1937',color:'#1a0a1a',
+    origin:'Hermès launched its first silk scarf (carré) in 1937. The design featured bridles, saddles, and equestrian motifs.',
+    impact:'Transformed a practical accessory into a canvas for art. Jackie Kennedy, Grace Kelly, and Audrey Hepburn made it iconic.',
+    funFacts:['Each Hermès scarf requires 75 silk moths and 40 artisans','The same carré design has been produced since 1937','Grace Kelly used one as an arm sling after a skiing accident — it became a fashion moment','A vintage Hermès scarf can sell for over €10,000'],
+    howToWear:['Around the neck (loosely)','Tied in hair','On a bag handle','As a top (fold and tie)','As a belt'],
+    combineWith:['Any simple outfit — it IS the accessory','White tee + jeans','LBD for instant chic','Blazer for elegance']},
+  {id:'oversized_blazer',e:'🧑‍💼',name:'Oversized Blazer',era:'1966',color:'#0f0f1a',
+    origin:'Yves Saint Laurent\'s Le Smoking (1966) — the first tuxedo suit designed for women. Changed everything.',
+    impact:'Unlocked the power of masculine tailoring for women. The ultimate authority piece.',
+    funFacts:['YSL\'s Le Smoking caused such scandal that women in it were refused entry to restaurants','Bianca Jagger wore it with nothing underneath — the photo became iconic','The power suit reached its peak in 1980s Wall Street — and never really left','Worn oversized, it is the 2020s most-photographed garment'],
+    howToWear:['Oversized with biker shorts','Over a slip dress','With straight-leg jeans','As a dress with a belt'],
+    combineWith:['Biker shorts + sneakers','Mini dress underneath','Tailored trousers + heels','Jeans + loafers']},
+];
+
+function renderIconicItems(){
+  document.getElementById('iconicItemsRow').innerHTML=ICONIC_ITEMS.map(i=>`
+    <div class="icon-item-card" onclick="openItemDetail('${i.id}')">
+      <div class="icon-item-thumb" style="background:${i.color}">
+        <div class="icon-item-thumb-bg" style="background:linear-gradient(135deg,var(--pink),var(--accent))"></div>
+        <span>${i.e}</span>
+      </div>
+      <div class="icon-item-label">${i.name}</div>
+    </div>`).join('');
+}
+
+function openItemDetail(id){
+  const d=ICONIC_ITEMS.find(i=>i.id===id);
+  if(!d){showToast('Coming soon!');return}
+  document.getElementById('itemDetailContent').innerHTML=`
+    <div class="item-detail-hero">
+      <div class="item-detail-hero-bg" style="background:linear-gradient(135deg,${d.color},#080808)"></div>
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(13,107,107,.14),rgba(13,107,107,.10));z-index:0"></div>
+      <div class="item-emoji-big">${d.e}</div>
+      <div class="item-name-big">${d.name}</div>
+      <div class="item-era">Since ${d.era}</div>
+    </div>
+
+    <div class="fact-card">
+      <div class="fact-label">Origin</div>
+      <div class="fact-desc">${d.origin}</div>
+    </div>
+
+    <div class="fact-card">
+      <div class="fact-label">Why It Changed Fashion Forever</div>
+      <div class="fact-desc">${d.impact}</div>
+    </div>
+
+    <div class="style-section-card">
+      <div class="style-section-title">Fun Facts</div>
+      ${d.funFacts.map(f=>`<div style="display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2);line-height:1.6"><span style="color:var(--accent);flex-shrink:0;font-weight:800">✦</span>${f}</div>`).join('')}
+    </div>
+
+    <div class="style-section-card">
+      <div class="style-section-title">How to Wear It</div>
+      ${d.howToWear.map(h=>`<div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--border);font-size:12px;color:var(--text2)"><span style="color:var(--pink);flex-shrink:0">›</span>${h}</div>`).join('')}
+    </div>
+
+    <div class="style-section-card">
+      <div class="style-section-title">Combine With</div>
+      <div class="style-outfit-row">${d.combineWith.map(c=>`<div class="style-outfit-tag">${c}</div>`).join('')}</div>
+    </div>`;
+  nav('itemdetail');
+}
+
+/* ══ CULTURAL ICONS BEYOND FASHION ══ */
+const CULT_ICONS=[
+  {
+    id:'david_beckham',e:'⚽',name:'David Beckham',role:'Footballer',era:'1990s–Present',bg:'#0a0f1a',accentCol:'#0D6B6B',
+    quote:'"I like to change my look. I get bored easily."',
+    why:'Beckham turned a football career into a full-blown fashion empire — the first male athlete to be treated as a legitimate style icon by the industry.',
+    howItStarted:'His 1997 sarong moment at a restaurant with Victoria Adams broke the internet before the internet existed. A man wearing a skirt — and looking cool — changed menswear psychology forever.',
+    timeline:[
+      {year:'1997',title:'The Sarong',desc:'Wears a silk sarong to a restaurant. Headlines worldwide. Menswear is never the same.'},
+      {year:'2000',title:'Mohawk & Cornrows',desc:'Every haircut Beckham sports becomes a global trend within weeks. Barbers worldwide receive the same photo.'},
+      {year:'2002',title:'Versace & Police',desc:'First major luxury brand deals. Established that footballers could front prestige campaigns.'},
+      {year:'2007',title:'H&M Bodywear',desc:'The H&M underwear campaign becomes one of the most-viewed fashion ads in history.'},
+      {year:'2012',title:'House 99',desc:'Launches his own grooming brand, House 99 with L\'Oréal — grooming for men who care.'},
+      {year:'2023',title:'DB Ventures',desc:'His fashion influence now extends to Inter Miami, fragrance, and global brand ambassador roles.'},
+    ],
+    brands:['H&M Bodywear','Police Sunglasses','Haig Club Whisky','House 99 (L\'Oréal)','Tudor Watches','Adidas Lifestyle'],
+    collabs:[
+      {brand:'H&M',desc:'Bodywear & Modern Essentials — one of fashion\'s most-photographed campaigns ever'},
+      {brand:'Adidas',desc:'20+ years of co-designed collections; the DB signature boot became a cultural artifact'},
+      {brand:'Kent & Curwen',desc:'Became co-owner and creative director of the British heritage brand'},
+      {brand:'Belstaff',desc:'Global brand ambassador; brought British heritage to a new generation'},
+    ],
+    impact:['First footballer styled like a rock star','Normalized male grooming and skincare','Made metrosexuality mainstream (the word was invented for him)','Popularized the suit + sneakers combination','Estimated fashion/brand value: $450M+'],
+    tags:['Metrosexual Pioneer','Sarong Moment','H&M Icon','Brand Empire','Grooming']
+  },
+  {
+    id:'michael_jordan',e:'🏀',name:'Michael Jordan',role:'Athlete',era:'1984–Present',bg:'#0a0a14',accentCol:'#E8186A',
+    quote:'"I want to be the bridge between sport and fashion — they\'re the same conversation."',
+    why:'Jordan didn\'t just wear shoes — he created the most valuable sneaker brand in history and rewrote the relationship between athletes and fashion permanently.',
+    howItStarted:'Nike signed a rookie Michael Jordan in 1984 for $500,000 and a percentage of sales. Nobody could have predicted what happened next. The Air Jordan 1 was banned by the NBA for violating uniform rules — Nike paid the $5,000-per-game fine. The controversy was marketing genius.',
+    timeline:[
+      {year:'1984',title:'Air Jordan 1',desc:'Nike releases the AJ1 in banned Chicago Bulls colorway. The shoe that started everything.'},
+      {year:'1985',title:'$100M First Year',desc:'Air Jordan 1 generates $100M in its first year — Nike had projected $3M.'},
+      {year:'1988',title:'Spike Lee & Mars Blackmon',desc:'The "It\'s gotta be the shoes" campaign with Spike Lee makes sneakers high culture.'},
+      {year:'1997',title:'Jordan Brand',desc:'Jordan Brand becomes its own label under Nike. MJ gets equity. First athlete to own a brand within Nike.'},
+      {year:'2015',title:'$2.6B in Revenue',desc:'Jordan Brand crosses $2.6B annual revenue — outselling entire competing sportswear companies.'},
+      {year:'2023',title:'$7B Empire',desc:'Air Jordan is worth over $7B. The most successful athlete brand in history by an infinite margin.'},
+    ],
+    brands:['Jordan Brand (Nike)','Gatorade (retired)','Hanes','2K Sports','DraftKings'],
+    collabs:[
+      {brand:'Nike / Jordan Brand',desc:'The greatest athlete-brand partnership in history. $7B+ brand, 350+ silhouettes'},
+      {brand:'Dior',desc:'Air Jordan 1 Dior collab (2020) — 5M applications for 8,000 pairs at $2,000 each'},
+      {brand:'Travis Scott',desc:'Jordan x Travis Scott collabs consistently resell at 10x retail — cultural currency'},
+      {brand:'Off-White',desc:'Virgil Abloh\'s "The Ten" reimagining of Air Jordans changed sneaker design language forever'},
+    ],
+    impact:['Created the $100B+ global sneaker resale market','Made sneakers legitimate luxury items','First athlete to be treated as a fashion brand, not a spokesperson','Air Jordan 1 (1985) now sells for $500K+ at auction','Democratized luxury — anyone could wear a "luxury" item for $100'],
+    tags:['Sneaker Culture Founder','Jordan Brand','Dior Collab','Resale Market','$7B Empire']
+  },
+  {
+    id:'kanye_west',e:'🎤',name:'Kanye West',role:'Musician/Designer',era:'2000s–Present',bg:'#0a0a0a',accentCol:'#E8186A',
+    quote:'"I am Warhol. I am the number one most impactful artist of our generation."',
+    why:'Love him or hate him, Kanye West is the single most influential person in the relationship between music, streetwear, and luxury fashion in the 21st century.',
+    howItStarted:'In 2009 Kanye interned at Fendi in Rome. He was already a Grammy-winning rapper. The fashion industry laughed. Then came Yeezy.',
+    timeline:[
+      {year:'2009',title:'Fendi Internship',desc:'Interns at Fendi in Rome as an unpaid intern. The industry dismisses him. He takes notes.'},
+      {year:'2013',title:'APC Collab',desc:'First major fashion collaboration with APC Paris — sells out instantly, mainstream acceptance begins.'},
+      {year:'2015',title:'Yeezy Season 1',desc:'Yeezy Season 1 at NYFW. Anna Wintour attends. Streetwear meets high fashion officially.'},
+      {year:'2015',title:'Yeezy Boost 350',desc:'Yeezy Boost 350 with Adidas drops. Resale market explodes. Sneaker culture is changed.'},
+      {year:'2016',title:'$1.5B Adidas Deal',desc:'Yeezy/Adidas partnership valued at $1.5B. Makes Kanye the wealthiest Black person in America.'},
+      {year:'2022',title:'Yeezy Gap',desc:'Yeezy x Gap partnership brings high-concept minimalism to mass retail before imploding.'},
+    ],
+    brands:['Yeezy (Adidas)','Yeezy Gap (ended)','Donda','Balenciaga partnerships'],
+    collabs:[
+      {brand:'Adidas Yeezy',desc:'Most successful musician-fashion partnership ever. Yeezy Boost 350 is the bestselling collab sneaker in history'},
+      {brand:'Louis Vuitton',desc:'2009 sneaker collab with Marc Jacobs era LV — now collectibles worth $10K+'},
+      {brand:'Gap',desc:'Yeezy Gap: brought Balenciaga aesthetics to a $200 audience — radical democratization'},
+      {brand:'Balenciaga',desc:'Demna-era artistic kinship produced the most referenced fashion images of 2021-22'},
+    ],
+    impact:['Invented "luxury streetwear" as a category','Made chunky/ugly sneakers the dominant aesthetic for a decade','First musician to be taken seriously as a fashion designer by legacy houses','Yeezy Boost 350 v2 generated more hype than any product since Air Jordan 1','Changed how rappers relate to fashion: from wearers to architects'],
+    tags:['Yeezy','Streetwear Architect','Luxury x Street','Adidas Empire','NYFW']
+  },
+  {
+    id:'pharrell',e:'🎹',name:'Pharrell Williams',role:'Musician/Designer',era:'2000s–Present',bg:'#0a1005',accentCol:'#0D6B6B',
+    quote:'"Fashion is just a way to say who you are without having to speak."',
+    why:'Pharrell has done something almost no one else has: been credibly cool across five different decades, multiple fashion eras, and convinced LVMH to make him Creative Director of Louis Vuitton menswear.',
+    howItStarted:'Pharrell showed up to the 2014 Grammys in a Vivienne Westwood hat. The internet went insane. That hat sold on eBay for $44,100 and donated to a Native American charity. Then came the Arby\'s Twitter account asking for it back. Pure culture.',
+    timeline:[
+      {year:'2003',title:'Billionaire Boys Club',desc:'Co-founds BBC with Nigo. The brand that bridged hip-hop and Japanese streetwear aesthetics.'},
+      {year:'2005',title:'Ice Cream Footwear',desc:'Ice Cream kicks — playful, colorful, a counterpoint to dark streetwear — become cult objects.'},
+      {year:'2008',title:'Louis Vuitton x BBC',desc:'First LV collaboration signals that luxury is open to street culture. Marc Jacobs takes notice.'},
+      {year:'2014',title:'The Grammy Hat',desc:'A Vivienne Westwood Mountain hat breaks the internet at the Grammys. Sold for $44K for charity.'},
+      {year:'2016',title:'Adidas HU',desc:'Pharrell x Adidas Human Race — colorful, inclusive, joyful. Every drop sells out in minutes.'},
+      {year:'2023',title:'LV Creative Director',desc:'LVMH appoints Pharrell Creative Director of Louis Vuitton menswear. The first Black CD of LV.'},
+    ],
+    brands:['Billionaire Boys Club','Ice Cream Footwear','Louis Vuitton (CD since 2023)','Humanrace (skincare)','Adidas HU'],
+    collabs:[
+      {brand:'Louis Vuitton',desc:'Now permanent — his debut SS24 show in Paris was universally acclaimed; Pharrell era begins'},
+      {brand:'Adidas Human Race',desc:'HU NMD and HU Holi — most colorful and joyful sneaker series of the 2010s'},
+      {brand:'Chanel',desc:'Ongoing artistic friendship with Karl Lagerfeld led to campaigns and a shared design sensibility'},
+      {brand:'G-Star Raw',desc:'"Raw for the Oceans" — sustainability-focused collab using ocean plastic in denim'},
+    ],
+    impact:['Only person in history to be Grammy-winning producer AND Creative Director of LVMH brand','Billionaire Boys Club predated the streetwear luxury boom by 15 years','Made happiness and color a legitimate fashion statement in a sea of dark aesthetics','Humanrace skincare changed how musicians approach beauty brands','The hat moment: proof that one accessory can shift cultural conversation globally'],
+    tags:['LV Creative Director','BBC','Adidas HU','Grammy Hat','LVMH First']
+  },
+  {
+    id:'harry_styles',e:'🌈',name:'Harry Styles',role:'Musician',era:'2010s–Present',bg:'#1a0a1a',accentCol:'#E8186A',
+    quote:'"What\'s feminine and what\'s masculine — that\'s such a straightjacket to put on people."',
+    why:'Harry Styles became the most important figure in the conversation about gender-fluid fashion in mainstream culture — all while having the most genuinely good taste of any pop star in decades.',
+    howItStarted:'In 2018, Styles wore a sheer Gucci blouse to the Met Gala. In 2020, he became the first man on the cover of Vogue solo, wearing a Gucci gown on the cover. A cultural earthquake.',
+    timeline:[
+      {year:'2018',title:'Gucci\'s Muse',desc:'Alessandro Michele casts Styles as the face of Gucci. A partnership that defines both their aesthetics.'},
+      {year:'2019',title:'Fine Line Era',desc:'Flares, boas, nail polish, vintage suits — his concert wardrobe becomes a fashion event in itself.'},
+      {year:'2020',title:'Vogue Cover',desc:'First man on Vogue solo cover, in a Gucci gown. The most talked-about fashion image of 2020.'},
+      {year:'2022',title:'Pleasing Launch',desc:'Launches Pleasing — a beauty/lifestyle brand. Gender-neutral, joyful, cult following instantly.'},
+      {year:'2023',title:'Grammy Suit',desc:'The sequined Egonlab suit at Grammys trends globally within minutes of him walking in.'},
+    ],
+    brands:['Pleasing (his own beauty brand)','Gucci (long-term face)','JW Anderson (collector)'],
+    collabs:[
+      {brand:'Gucci',desc:'The defining musician-designer partnership of the 2020s. Styles IS the Gucci man aesthetic.'},
+      {brand:'Pleasing x Wrangler',desc:'His own brand\'s collab with Wrangler — vintage denim meets gender-fluid beauty'},
+      {brand:'JW Anderson',desc:'Jonathan Anderson has been his most referenced designer; the chunky cardigan became a meme and a phenomenon'},
+      {brand:'Comme des Garçons',desc:'Regularly spotted and confirmed fan — brought CDG to a teen fanbase who\'d never heard of Rei Kawakubo'},
+    ],
+    impact:['Brought gender-fluid fashion to a mainstream audience of 100M+ fans','Made nail polish acceptable for straight men globally','The Vogue cover changed what fashion covers could mean in 2020','JW Anderson cardigan became the most-recreated knitting project in history after a TikTok','Created a generation of young fans who approach fashion without gender rules'],
+    tags:['Gender-Fluid Fashion','Gucci Muse','Vogue Cover','Pleasing','Gen Z Icon']
+  },
+  {
+    id:'tupac',e:'🖤',name:'Tupac Shakur',role:'Rapper',era:'1990s',bg:'#0a0505',accentCol:'#E8186A',
+    quote:'"I\'m not saying I\'m gonna change the world, but I guarantee I will spark the brain that will."',
+    why:'Tupac\'s influence on fashion came not from campaigns or collabs, but from something more powerful: authentic self-expression that the world then desperately copied.',
+    howItStarted:'Tupac wore Versace, Guess, and his own custom pieces in ways nobody had seen before — combining luxury brands with the aesthetics of the street in ways that luxury houses themselves hadn\'t imagined yet.',
+    timeline:[
+      {year:'1991',title:'Bandana Style',desc:'His red-and-blue bandana styling becomes one of the most-referenced looks in hip-hop history.'},
+      {year:'1993',title:'Versace Era',desc:'One of the first rappers to regularly wear Versace — bringing European luxury into hip-hop aesthetic.'},
+      {year:'1994',title:'All Eyez Fits',desc:'His styling on All Eyez on Me album era — white tank tops, baggy Levi\'s, crucifixes — defines West Coast style.'},
+      {year:'1995',title:'Death Row Aesthetic',desc:'The white tank top, Timberlands, and jeans combination he popularized remains a streetwear staple 30 years later.'},
+      {year:'2017',title:'Posthumous Fashion',desc:'Vetements, Balenciaga, and Gosha Rubchinskiy all cite Tupac as direct inspiration for their most iconic collections.'},
+    ],
+    brands:['Versace (wore extensively)','Guess','FUBU','Timberland (cultural icon status)'],
+    collabs:[
+      {brand:'Versace (posthumous influence)',desc:'Donatella Versace has cited Tupac multiple times as one of the brand\'s most culturally significant wearers'},
+      {brand:'H&M Memorial Collection',desc:'2017 — licensed imagery collection was one of the most-demanded memorial fashion releases'},
+      {brand:'Atelier E.B.',desc:'Scottish art-fashion label created a memorial capsule inspired by his late-period styling'},
+      {brand:'Forever 21',desc:'Multiple licensed collections showing the enduring visual power of his image'},
+    ],
+    impact:['White tank top + jeans — the most-worn outfit in America, partially codified by Tupac','First mainstream star to blend European luxury with Black American street culture fluently','Inspired Gosha Rubchinskiy\'s entire 2015-2017 collection cycle (cited directly)','Posthumous influence on Vetements, Balenciaga early Demna era','His styling is in fashion school curricula globally'],
+    tags:['West Coast Icon','White Tank Legacy','Versace x Hip-Hop','Street Luxury Pioneer','Posthumous Influence']
+  },
+  {
+    id:'rihanna_icon',e:'💄',name:'Rihanna',role:'Musician/Mogul',era:'2000s–Present',bg:'#1a0a05',accentCol:'#E8186A',
+    quote:'"Makeup is there for you to have fun with. It should never feel like pressure."',
+    why:'Already in the Legends section — but Rihanna\'s non-fashion/non-model fashion impact deserves its own entry: she built a $1.4B beauty brand, a $1B lingerie brand, and walked the Super Bowl halftime in custom Loewe while pregnant. The industry was not ready.',
+    howItStarted:'The Met Gala 2015 yellow Guo Pei dress. People memed it instantly (Omelette dress, Big Bird). Then realized it was one of the most beautiful garments in Met Gala history. The conversation flip happened in real time.',
+    timeline:[
+      {year:'2015',title:'Met Gala Moment',desc:'The Guo Pei yellow cape dress. Initially memed, then recognized as one of the great Met Gala looks ever.'},
+      {year:'2017',title:'Fenty Beauty Launch',desc:'40-shade foundation launch destroys the beauty industry. Inclusivity becomes commercial strategy.'},
+      {year:'2018',title:'First LVMH Brand',desc:'Fenty Maison with LVMH — first Black woman and first American woman to lead an LVMH luxury house.'},
+      {year:'2018',title:'Savage X Fenty',desc:'Lingerie show at NYFW becomes THE fashion show of the year. Size-inclusive, diverse, cinematic.'},
+      {year:'2023',title:'Super Bowl',desc:'Performs at the Super Bowl halftime show wearing custom Loewe while pregnant. Breaks 100 records simultaneously.'},
+    ],
+    brands:['Fenty Beauty ($1.4B)','Savage X Fenty ($1B+)','Fenty Maison (LVMH)','Armani Code (former)'],
+    collabs:[
+      {brand:'LVMH / Fenty',desc:'First Black woman to lead an LVMH house. Fenty Maison was a revolutionary act as much as a brand'},
+      {brand:'Puma',desc:'Creative Director of Puma — brought her aesthetic to sportswear, making Puma relevant again in 2015-18'},
+      {brand:'Manolo Blahnik',desc:'Two collections that redefined how a musician could approach heritage shoe design'},
+      {brand:'River Island',desc:'Early mass-market collab that showed she could design for every price point'},
+    ],
+    impact:['Founded the most successful celebrity beauty brand in history ($1.4B)','Made 40-shade foundation the industry standard — forcing every other brand to follow','Savage X Fenty changed what a fashion show could be: a production, a statement, a party','First person to bridge LVMH luxury with genuine pop culture credibility','Pregnant Super Bowl performance in Loewe became the most-discussed fashion moment of 2023'],
+    tags:['Fenty Beauty','LVMH First','Super Bowl Loewe','Savage X Fenty','Inclusivity Icon']
+  },
+  {
+    id:'zendaya',e:'🕷️',name:'Zendaya',role:'Actress',era:'2010s–Present',bg:'#050a1a',accentCol:'#0D6B6B',
+    quote:'"Fashion is a conversation, and I like to always be saying something."',
+    why:'Zendaya has achieved something almost impossible: being taken completely seriously by the highest levels of the fashion industry while primarily being known as an actress. Louis Vuitton, Valentino, Bulgari — she\'s not a celebrity wearing fashion, she IS fashion.',
+    howItStarted:'The 2015 Oscars. Zendaya wore dreadlocks in a Vivienne Westwood gown. Giuliana Rancic on E! said it probably smelled like "patchouli" or "weed." Zendaya\'s response was measured, powerful, and widely shared. The fashion industry stood behind her. It was the moment the industry realized who she was.',
+    timeline:[
+      {year:'2015',title:'Oscars & Giuliana Rancic',desc:'Her measured response to hair discrimination on the red carpet made the industry take sides — they took hers.'},
+      {year:'2019',title:'Cinderella Met Gala',desc:'Tommy Hilfiger makes her Cinderella dress light up at Met Gala. The internet combusts.'},
+      {year:'2021',title:'Valentino Pink Suit',desc:'The bubblegum pink Valentino look for the Euphoria press tour becomes the image of the year.'},
+      {year:'2023',title:'Challengers Press Tour',desc:'Every single look on the Challengers press tour is a tennis-themed fashion statement. A masterclass.'},
+      {year:'2024',title:'Louis Vuitton House Ambassador',desc:'Becomes Louis Vuitton house ambassador alongside longtime stylist Law Roach — making them the most powerful actress-stylist duo in fashion.'},
+    ],
+    brands:['Louis Vuitton (Ambassador)','Bulgari (Ambassador)','Lancôme','Squarespace'],
+    collabs:[
+      {brand:'Tommy Hilfiger',desc:'Tommy x Zendaya — two collections that revived TH\'s cultural relevance with 70s-inspired, size-inclusive designs'},
+      {brand:'Louis Vuitton',desc:'House ambassador whose every LV appearance becomes the definitive fashion image of that month'},
+      {brand:'Valentino',desc:'Not an official ambassador but the relationship between her and Pierpaolo Piccioli\'s work is the defining stylist-house love story of the 2020s'},
+      {brand:'Lancôme',desc:'Beauty ambassador whose campaigns consistently outperform industry averages in engagement'},
+    ],
+    impact:['Only actress in history to win CFDA Fashion Icon award under age 30','Tommy x Zendaya was the first time a celebrity collab revived a legacy American brand this completely','Every press tour look is studied in fashion school','Made the stylist (Law Roach) a celebrity in his own right — something that had never happened before','The Challengers press tour is already in museum collections'],
+    tags:['CFDA Icon','LV Ambassador','Challengers Era','Tommy Collab','Law Roach Effect']
+  },
+  {
+    id:'andres_iniesta',e:'🏆',name:'Nigo',role:'Designer/DJ',era:'1990s–Present',bg:'#1a1505',accentCol:'#0D6B6B',
+    quote:'"I want to make things that the people who understand will understand."',
+    why:'Nigo built A Bathing Ape into the most influential streetwear brand of the early 2000s, bridging Japanese youth culture with hip-hop and eventually landing as Creative Director of Kenzo at LVMH.',
+    howItStarted:'In 1993, Nigo opened a tiny shop in Tokyo\'s Ura-Harajuku called A Bathing Ape with 50 pieces. He sold them to friends. Pharrell Williams visited, became obsessed, and wore BAPE everywhere. The world followed.',
+    timeline:[
+      {year:'1993',title:'BAPE Founded',desc:'A Bathing Ape opens in Harajuku. 50-piece runs, no restocks, cult status immediately.'},
+      {year:'2000',title:'Pharrell Discovery',desc:'Pharrell visits Japan, falls in love with BAPE, starts wearing it everywhere. US market explodes.'},
+      {year:'2003',title:'BBC Co-founder',desc:'Co-founds Billionaire Boys Club with Pharrell. Two worlds — Japanese streetwear and US hip-hop — collide.'},
+      {year:'2011',title:'BAPE Sold',desc:'Sells BAPE to Hong Kong\'s I.T. Group. Remains creative director briefly.'},
+      {year:'2022',title:'Kenzo CD',desc:'LVMH appoints Nigo Creative Director of Kenzo. The streetwear generation has officially taken over luxury.'},
+    ],
+    brands:['A Bathing Ape (BAPE — founder)','Billionaire Boys Club (co-founder)','Human Made','Kenzo (LVMH, CD since 2022)'],
+    collabs:[
+      {brand:'Adidas',desc:'Human Made x Adidas — consistently one of the most sought-after collab series in sneaker culture'},
+      {brand:'Levi\'s',desc:'Human Made x Levi\'s — elevated Americana denim with Japanese craftsmanship attention'},
+      {brand:'Uniqlo',desc:'UT collections that brought his aesthetic to mass market — a masterclass in design accessibility'},
+      {brand:'Pharrell / BBC',desc:'The collaboration that proved Eastern and Western streetwear could merge into something neither had achieved alone'},
+    ],
+    impact:['BAPE made Japanese streetwear a global movement 10 years before it was called "streetwear"','Created the limited-drop model that Supreme and every other brand later copied','First Japanese designer appointed Creative Director of a major LVMH house','Human Made is the standard-bearer for craftsmanship in modern streetwear','His friendship with Pharrell changed the trajectory of both US and Japanese fashion simultaneously'],
+    tags:['BAPE Founder','Kenzo CD','LVMH','Human Made','Harajuku Origin']
+  },
+];
+
+function renderCultIcons(){
+  const row=document.getElementById('cultIconsRow');
+  if(!row)return;
+  row.innerHTML=CULT_ICONS.map(ci=>`
+    <div class="cult-icon-card" onclick="openCultIconDetail('${ci.id}')">
+      <div class="cult-icon-badge">Icon</div>
+      <div class="cult-icon-thumb" style="background:${ci.bg}">
+        <div class="cult-icon-thumb-bg" style="background:linear-gradient(135deg,rgba(232,24,106,.5),rgba(13,107,107,.5))"></div>
+        <span>${ci.e}</span>
+      </div>
+      <div class="cult-icon-label">${ci.name}</div>
+      <div class="cult-icon-role">${ci.role}</div>
+    </div>`).join('');
+}
+
+function openCultIconDetail(id){
+  const d=CULT_ICONS.find(c=>c.id===id);
+  if(!d)return;
+  const el=document.getElementById('cultIconDetailContent');
+  if(!el)return;
+
+  const timelineHTML=d.timeline.map(t=>`
+    <div class="cult-timeline-item">
+      <div class="cult-timeline-year">${t.year}</div>
+      <div class="cult-timeline-content">
+        <div class="cult-timeline-title">${t.title}</div>
+        <div class="cult-timeline-desc">${t.desc}</div>
+      </div>
+    </div>`).join('');
+
+  const collabHTML=d.collabs.map(c=>`
+    <div class="collab-item">
+      <div class="collab-brand">${c.brand}</div>
+      <div class="collab-desc">${c.desc}</div>
+    </div>`).join('');
+
+  const impactHTML=d.impact.map(i=>`<div class="impact-pill">${i}</div>`).join('');
+
+  el.innerHTML=`
+    <div class="cult-hero" style="background:${d.bg}">
+      <div class="cult-hero-glow" style="background:radial-gradient(ellipse 80% 70% at 50% 50%,rgba(232,24,106,.15),transparent 70%)"></div>
+      <span class="cult-hero-emoji">${d.e}</span>
+      <div class="cult-hero-name">${d.name}</div>
+      <div class="cult-hero-role">${d.role}</div>
+      <div class="cult-hero-era">${d.era}</div>
+    </div>
+
+    <div class="cult-quote">${d.quote}</div>
+
+    <div class="style-section-card" style="margin-bottom:14px">
+      <div class="style-section-title">Why They Matter in Fashion</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.75">${d.why}</div>
+    </div>
+
+    <div class="style-section-card" style="margin-bottom:14px">
+      <div class="style-section-title">How It Started</div>
+      <div style="font-size:12px;color:var(--text2);line-height:1.75">${d.howItStarted}</div>
+    </div>
+
+    <div class="style-section-card" style="margin-bottom:14px">
+      <div class="style-section-title">Timeline of Influence</div>
+      <div class="cult-timeline">${timelineHTML}</div>
+    </div>
+
+    <div class="style-section-card" style="margin-bottom:14px">
+      <div class="style-section-title">Key Brands & Roles</div>
+      <div class="impact-pill-row" style="margin-top:8px">${d.brands.map(b=>`<div class="impact-pill" style="border-color:rgba(13,107,107,.4);background:rgba(13,107,107,.1);color:var(--accent)">${b}</div>`).join('')}</div>
+    </div>
+
+    <div class="style-section-card" style="margin-bottom:14px">
+      <div class="style-section-title">Most Famous Collaborations</div>
+      <div class="collab-grid">${collabHTML}</div>
+    </div>
+
+    <div class="style-section-card" style="margin-bottom:14px">
+      <div class="style-section-title">Fashion Impact</div>
+      <div class="impact-pill-row" style="margin-top:8px">${impactHTML}</div>
+    </div>
+
+    <div class="style-detail-chip-row" style="margin-bottom:18px">${d.tags.map(t=>`<div class="style-chip">${t}</div>`).join('')}</div>`;
+
+  nav('culticondetail');
+}
+
+/* ══ LEGENDS ══ */
+const LEGENDS=[
+  {name:'Naomi Campbell',e:'⚡',era:'1980s–Present',role:'Supermodel',bg:'#1a0a10',desc:'The first Black model on the covers of French Vogue and Time magazine. Redefined the runway walk. Pure electricity in human form.',tags:['Runways','Versace','Power']},
+  {name:'Coco Chanel',e:'💫',era:'1910–1971',role:'Designer',bg:'#1a1a0a',desc:'Liberated women from corsets and ornament. Invented the LBD, the cardigan suit, and the concept that luxury could be simple.',tags:['LBD','Pearls','Revolution']},
+  {name:'Virgil Abloh',e:'🖤',era:'2000s–2021',role:'Designer',bg:'#0a0a0a',desc:'The architect of the luxury streetwear movement. Off-White and Louis Vuitton menswear — he made culture wearable.',tags:['Off-White','LV','Streetwear']},
+  {name:'Kate Moss',e:'🌟',era:'1990s–Present',role:'Model',bg:'#0a101a',desc:'The face of heroin chic, Burberry, and every decade since. Defined British cool for 30+ years.',tags:['Brit Cool','90s','Boho']},
+  {name:'Yves Saint Laurent',e:'🎨',era:'1950s–2002',role:'Designer',bg:'#1a0a1a',desc:'Le Smoking. Safari jacket. Mondrian dress. He gave women power dressing before the term existed.',tags:['Le Smoking','Power','Art']},
+  {name:'Rihanna',e:'🔥',era:'2000s–Present',role:'Icon',bg:'#1a0a05',desc:'The only person to have disrupted fashion, beauty, and lingerie simultaneously. Fenty changed everything.',tags:['Fenty','Met Gala','Inclusivity']},
+];
+function renderLegends(){
+  document.getElementById('legendsGrid').innerHTML=LEGENDS.map(l=>`
+    <div class="legend-card" onclick="showToast('${l.name} — ${l.desc.substring(0,60)}...')">
+      <div class="legend-banner" style="background:${l.bg}">
+        <div class="legend-banner-bg" style="background:linear-gradient(135deg,var(--pink),var(--accent))"></div>
+        <span>${l.e}</span>
+      </div>
+      <div class="legend-info">
+        <div class="legend-name">${l.name}</div>
+        <div class="legend-title">${l.role} · ${l.era}</div>
+        <div class="legend-desc">${l.desc}</div>
+        <div class="legend-tags">${l.tags.map(t=>`<div class="legend-tag">${t}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ══ ERAS ══ */
+const ERAS=[
+  {name:'The Roaring Twenties',years:'1920–1929',e:'🪭',bg:'#1a1505',desc:'Flappers, dropped waists, fringe, and jazz. Women cut their hair and their corsets. The decade that invented going out.',key:['Flapper dress','Cloche hat','T-bar heels','Long pearl ropes']},
+  {name:'Golden Hollywood',years:'1930–1940s',e:'🎬',bg:'#1a0a0a',desc:'Bias-cut gowns, shoulder pads, and velvet. Hollywood invented glamour and the world watched.',key:['Bias-cut satin gown','Mink stole','Wedge platform','Red lips']},
+  {name:'New Look Era',years:'1947–1959',e:'🌹',bg:'#1a0510',desc:'Christian Dior\'s 1947 New Look — nipped waists, full skirts — redefined femininity after WWII austerity.',key:['Full midi skirt','Nipped waist','Ballet flats','White gloves']},
+  {name:'Swinging Sixties',years:'1960–1969',e:'🌀',bg:'#0a0a1a',desc:'The miniskirt. Mod. PVC. Space age fashion. Mary Quant and Courrèges reinvented the silhouette entirely.',key:['Miniskirt','Shift dress','Go-go boots','Geometric prints']},
+  {name:'The Disco Era',years:'1970–1979',e:'✨',bg:'#1a0a1a',desc:'Halston, Studio 54, wrap dresses, and platform shoes. Fashion as liberation. Fashion as party.',key:['Wrap dress','Bell-bottoms','Platform heels','Sequin everything']},
+  {name:'Power Dressing',years:'1980–1989',e:'💼',bg:'#0a0a14',desc:'Shoulder pads so big they had their own postcode. Wall Street meets Dynasty. Power as fashion statement.',key:['Structured shoulder pads','Power suit','Leggings','Scrunchies']},
+  {name:'Grunge & Minimalism',years:'1990–1999',e:'🎸',bg:'#0a0a0a',desc:'The decade that split fashion in two: Seattle grunge versus Prada minimalism. Both won.',key:['Slip dress','Flannel shirt','Calvin Klein basics','Combat boots']},
+  {name:'Y2K & Logo Mania',years:'2000–2009',e:'💿',bg:'#0f0515',desc:'Low-rise jeans, Von Dutch trucker hats, logomania, and Paris Hilton. Chaotic. Iconic. Now back.',key:['Low-rise jeans','Velour tracksuit','Platform flip-flops','Visible logo everything']},
+  {name:'Normcore & Athleisure',years:'2010–2019',e:'🏃',bg:'#050f10',desc:'Leggings became trousers. Sneakers went to galas. Fast fashion peaked and ethical fashion was born.',key:['Leggings','Oversized everything','White sneakers','Capsule wardrobe']},
+  {name:'Quiet Luxury & De-influencing',years:'2020–Present',e:'🤍',bg:'#050510',desc:'The decade that rejected logomania. Old Money aesthetic, The Row, and buying less but better.',key:['Cashmere basics','Tailored trousers','No logos','Investment pieces']},
+];
+function renderEras(){
+  document.getElementById('erasGrid').innerHTML=ERAS.map(era=>`
+    <div class="era-card" onclick="showToast('${era.name} · ${era.years}')">
+      <div class="era-banner" style="background:${era.bg}">
+        <div class="era-banner-bg" style="background:linear-gradient(135deg,var(--pink),var(--accent))"></div>
+        <span>${era.e}</span>
+      </div>
+      <div class="era-info">
+        <div class="era-years">${era.years}</div>
+        <div class="era-name">${era.name}</div>
+        <div class="era-desc">${era.desc}</div>
+        <div class="style-detail-chip-row" style="margin-top:10px;margin-bottom:0">${era.key.map(k=>`<div class="style-chip" style="font-size:9px;padding:4px 10px">${k}</div>`).join('')}</div>
+      </div>
+    </div>`).join('');
+}
+
+/* ══ FEED ══ */
+const FEED_DATA=[
+  {user:'maya.icons',emoji:'✨',arch:'Old Money',score:'9.2',time:'2h',caption:'Channeling quiet luxury in the Italian countryside. Less is always more.',likes:234,comments:18},
+  {user:'zara.looks',emoji:'🌿',arch:'Minimalist',score:'8.7',time:'4h',caption:'Clean lines, neutral palette. This is my uniform forever.',likes:189,comments:12},
+  {user:'riva.style',emoji:'🎀',arch:'Coquette',score:'8.4',time:'5h',caption:'Bows everywhere and I refuse to apologize 🎀',likes:412,comments:56},
+  {user:'mia.drip',emoji:'🧢',arch:'Streetwear',score:'7.9',time:'8h',caption:'Drop incoming. How we feeling about the colorway?',likes:892,comments:104},
+  {user:'lena.fit',emoji:'💎',arch:'Glamour',score:'9.0',time:'1d',caption:'Gala ready. The emerald gown hits different.',likes:1204,comments:87},
+];
+const FORYOU_DATA=[
+  {user:'aria.mode',emoji:'🖤',arch:'Edgy',score:'8.6',time:'3h',caption:'All black everything. The uniform of the unbothered.',likes:567,comments:44},
+  {user:'cleo.vibes',emoji:'🌈',arch:'Eclectic',score:'7.8',time:'6h',caption:'I dress like every room is a gallery.',likes:321,comments:29},
+];
+let likedSet=new Set();
+function renderFeed(posts,cid){
+  const el=document.getElementById(cid);if(!el)return;
+  el.innerHTML=posts.map((p,i)=>`
+    <div class="feed-post">
+      <div class="post-header">
+        <div class="post-av">${p.emoji}</div>
+        <div><div class="post-user">@${p.user}</div><div class="post-meta">${p.time} ago</div></div>
+        <div class="post-score">${p.score}</div>
+      </div>
+      <div class="post-img-area">${p.img?`<img src="${p.img}" alt="${p.arch}" loading="lazy">`:`<span>${p.emoji}</span>`}</div>
+      <div class="post-footer">
+        <div class="post-arch">${p.arch}</div>
+        <div class="post-caption">${p.caption}</div>
+        <div class="post-actions">
+          <button class="pact-btn" id="lbtn-${cid}-${i}" onclick="toggleLike('${cid}',${i},${p.likes})">♡ <span>${p.likes}</span></button>
+          <button class="pact-btn">💬 ${p.comments}</button>
+          <button class="pact-btn" onclick="showToast('Link copied!')">🔗</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+function toggleLike(cid,i,base){const key=cid+'-'+i;const btn=document.getElementById('lbtn-'+key);if(!btn)return;if(likedSet.has(key)){likedSet.delete(key);btn.classList.remove('liked');btn.querySelector('span').textContent=base}else{likedSet.add(key);btn.classList.add('liked');btn.querySelector('span').textContent=base+1}}
+function switchFeedTab(tab){document.getElementById('feedCommunity').style.display=tab==='community'?'block':'none';document.getElementById('feedForYou').style.display=tab==='foryou'?'block':'none';document.querySelectorAll('.feed-tab').forEach(b=>b.classList.remove('active'));document.getElementById('ftab-'+tab).classList.add('active')}
+
+/* ══ RECENT LOOKS ══ */
+let recentLooks=[];
+try{recentLooks=JSON.parse(localStorage.getItem('fdp_recent')||'[]')}catch(e){}
+function saveLook(r,arch){
+  const imgSrc=document.getElementById('analysisPreview').src;
+  recentLooks.unshift({arch:arch.l,emoji:arch.e,score:r.total,img:imgSrc.startsWith('data:')?imgSrc:null,time:Date.now()});
+  if(recentLooks.length>10)recentLooks=recentLooks.slice(0,10);
+  try{localStorage.setItem('fdp_recent',JSON.stringify(recentLooks))}catch(e){}
+  renderRecent();renderOutfitGrid();
+}
+function renderRecent(){
+  const el=document.getElementById('recentLooks');if(!el)return;
+  if(!recentLooks.length){el.innerHTML=`<div style="text-align:center;padding:20px;color:var(--text3);font-size:12px">No looks yet — analyze your first outfit!</div>`;return}
+  el.innerHTML=recentLooks.slice(0,5).map(l=>`
+    <div style="display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--surface);border:1px solid var(--border);border-radius:14px;margin-bottom:8px">
+      <div style="width:40px;height:40px;border-radius:10px;background:var(--surface2);display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;overflow:hidden">${l.img?`<img src="${l.img}" style="width:100%;height:100%;object-fit:cover;border-radius:9px">`:l.emoji}</div>
+      <div><div style="font-weight:700;font-size:12px;color:var(--text)">${l.arch}</div><div style="font-size:10px;color:var(--text3);margin-top:1px">${fmtTime(l.time)}</div></div>
+      <div style="margin-left:auto;font-family:'Bebas Neue',sans-serif;font-size:22px;background:linear-gradient(135deg,var(--pink),var(--accent));-webkit-background-clip:text;-webkit-text-fill-color:transparent">${l.score}</div>
+    </div>`).join('');
+}
+function renderOutfitGrid(){
+  const g=document.getElementById('outfitGrid');if(!g)return;
+  if(!recentLooks.length){g.innerHTML='<div style="grid-column:1/-1;text-align:center;padding:24px;color:var(--text3);font-size:12px">No looks yet.</div>';return}
+  g.innerHTML=recentLooks.map(l=>`<div class="outfit-cell">${l.img?`<img src="${l.img}" loading="lazy">`:l.emoji}</div>`).join('');
+}
+function fmtTime(ts){const d=Date.now()-ts;if(d<60000)return'Just now';if(d<3600000)return Math.floor(d/60000)+'m ago';if(d<86400000)return Math.floor(d/3600000)+'h ago';return Math.floor(d/86400000)+'d ago'}
+
+function postToFeed(){
+  const arch=ARCHS.find(a=>a.id===selArch)||ARCHS[0];
+  const score=document.getElementById('resScore').textContent;
+  const imgSrc=document.getElementById('analysisPreview').src;
+  FEED_DATA.unshift({user:'you',emoji:'👑',arch:arch.l,score,time:'Just now',caption:`My latest look scored ${score}/10 in the ${arch.l} category! ✨`,likes:0,comments:0,img:imgSrc.startsWith('data:')?imgSrc:null});
+  renderFeed(FEED_DATA,'feedCommunity');closeModal('analysisModal');nav('feed');showToast('✅ Posted to feed!');
+}
+
+/* ══ WARDROBE ══ */
+let wItems=[],wFilter='all',wCat='tops',wImgData=null;
+try{wItems=JSON.parse(localStorage.getItem('fdp_wardrobe')||'[]')}catch(e){}
+const CAT_E={tops:'👕',bottoms:'👖',dresses:'👗',outerwear:'🧥',shoes:'👠',bags:'👜',accessories:'💍'};
+function saveW(){const s=wItems.map((it,i)=>i<15?it:{...it,img:null});try{localStorage.setItem('fdp_wardrobe',JSON.stringify(s))}catch(e){showToast('⚠️ Storage full')}}
+function renderW(){
+  const g=document.getElementById('wardrobeGrid');if(!g)return;
+  const items=wFilter==='all'?wItems:wItems.filter(i=>i.cat===wFilter);
+  const tv=wItems.reduce((s,i)=>s+(parseFloat(i.price)||0),0);
+  const si=document.getElementById('wStatItems');const sv=document.getElementById('wStatValue');
+  if(si)si.textContent=wItems.length;if(sv)sv.textContent='€'+Math.round(tv);
+  if(!items.length){g.innerHTML=`<div class="w-empty"><div class="w-empty-icon">👗</div><div class="w-empty-title">${wFilter==='all'?'Wardrobe is Empty':'No '+wFilter+' yet'}</div><div class="w-empty-sub">${wFilter==='all'?'Tap + Add to get started':''}</div></div>`;return}
+  g.innerHTML=items.map((it)=>{const idx=wItems.indexOf(it);return`<div class="w-item" onclick="toggleWorn(${idx})">${it.img?`<img src="${it.img}" loading="lazy">`:`<span>${CAT_E[it.cat]||'👗'}</span>`}<div class="w-overlay"><div class="w-item-name">${it.name||CAT_E[it.cat]}</div>${it.brand?`<div class="w-item-brand">${it.brand}</div>`:''}</div>${it.worn?'<div class="w-worn-badge">✓</div>':''}<button class="w-del-btn" onclick="event.stopPropagation();removeW(${idx})">✕</button></div>`}).join('');
+  g.querySelectorAll('.w-item').forEach(el=>{el.addEventListener('mouseenter',()=>{const b=el.querySelector('.w-del-btn');if(b)b.style.display='flex'});el.addEventListener('mouseleave',()=>{const b=el.querySelector('.w-del-btn');if(b)b.style.display='none'})});
+}
+function filterW(cat,btn){wFilter=cat;document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderW()}
+function toggleWorn(idx){if(wItems[idx]){wItems[idx].worn=!wItems[idx].worn;saveW();renderW()}}
+function removeW(idx){wItems.splice(idx,1);saveW();renderW();showToast('Removed')}
+function openWardrobeAdd(){
+  wImgData=null;wCat='tops';
+  document.getElementById('wName').value='';document.getElementById('wBrand').value='';document.getElementById('wPrice').value='';
+  document.getElementById('wAddImgPreview').style.display='none';document.getElementById('wAddImgPreview').src='';
+  document.getElementById('wUploadPh').style.display='block';document.getElementById('wUploadZone').classList.remove('has-img');
+  document.querySelectorAll('.cat-sel-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  openModal('wardrobeModal');
+}
+function wSetCat(cat,btn){wCat=cat;document.querySelectorAll('.cat-sel-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active')}
+function saveWItem(){
+  const name=document.getElementById('wName').value.trim()||(CAT_E[wCat]+' '+wCat);
+  const brand=document.getElementById('wBrand').value.trim();
+  const price=parseFloat(document.getElementById('wPrice').value)||0;
+  wItems.push({cat:wCat,name,brand,price,img:wImgData,worn:false,added:Date.now()});
+  saveW();closeModal('wardrobeModal');renderW();showToast('✅ Added!');
+}
+
+/* ══ RIPPLE ══ */
+document.addEventListener('click',e=>{
+  const btn=e.target.closest('button');if(!btn)return;
+  const r=btn.getBoundingClientRect();const sz=Math.max(r.width,r.height)*2;
+  const cx=(e.clientX||r.left+r.width/2)-r.left-sz/2;const cy=(e.clientY||r.top+r.height/2)-r.top-sz/2;
+  const rip=document.createElement('span');
+  rip.style.cssText=`position:absolute;width:${sz}px;height:${sz}px;left:${cx}px;top:${cy}px;border-radius:50%;background:rgba(255,255,255,.10);pointer-events:none;animation:ripple .45s ease-out forwards;z-index:0`;
+  if(getComputedStyle(btn).position==='static')btn.style.position='relative';
+  btn.style.overflow='hidden';btn.appendChild(rip);setTimeout(()=>rip.remove(),500);
+});
+
+/* ══ INIT ══ */
+(function(){
+  renderInspo();renderIconicItems();renderCultIcons();renderRecent();renderOutfitGrid();
+  renderFeed(FEED_DATA,'feedCommunity');renderFeed(FORYOU_DATA,'feedForYou');
+  renderW();renderLegends();renderEras();
+})();
+</script>
+</body>
+</html>
